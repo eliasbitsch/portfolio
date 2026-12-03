@@ -1,4 +1,11 @@
 # -*- coding: utf-8 -*-
+# /// script
+# requires-python = ">=3.11"
+# dependencies = [
+#     "pillow",
+#     "numpy",
+# ]
+# ///
 """Mitziehender Ausschnitt fuer die Linienverfolgung im Gazebo-Fenster.
 
 Anders als im RViz-Fenster gibt es hier keine blaue Costmap. Der Roboter

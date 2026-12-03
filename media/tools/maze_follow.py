@@ -1,4 +1,11 @@
 # -*- coding: utf-8 -*-
+# /// script
+# requires-python = ">=3.11"
+# dependencies = [
+#     "pillow",
+#     "numpy",
+# ]
+# ///
 """Mitziehender Bildausschnitt fuer den Maze-Clip.
 
 Der blaue Kasten in RViz ist die lokale Costmap und haengt am Roboter.

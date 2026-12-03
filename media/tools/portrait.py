@@ -1,4 +1,11 @@
 # -*- coding: utf-8 -*-
+# /// script
+# requires-python = ">=3.11"
+# dependencies = [
+#     "pillow",
+#     "numpy",
+# ]
+# ///
 """Profilbild: quadratisch zuschneiden, Hintergrund weich, Kreisfassung.
 
 Ohne Freistellmodell laesst sich der Hintergrund nicht exakt vom Motiv

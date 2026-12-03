@@ -1,4 +1,10 @@
 # -*- coding: utf-8 -*-
+# /// script
+# requires-python = ">=3.11"
+# dependencies = [
+#     "pillow",
+# ]
+# ///
 """MONUMENTAL: zwei Standbilder mit Fahrt statt einer langsamen Blende.
 
 Die alte Fassung loeste sieben Sekunden lang ein Bild ins andere auf. Das
