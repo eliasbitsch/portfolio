@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import { HStack, VStack, Tag, Box, SimpleGrid, Wrap, Text, Image, Flex } from '@chakra-ui/react';
 import { useInView } from 'react-intersection-observer';
 import { FaReact, FaBriefcase, FaGraduationCap, FaCertificate, FaAtom, FaHandsHelping, FaLinkedin } from 'react-icons/fa'; // Importing the React icon
-import { SiDassaultsystemes } from 'react-icons/si';
+import { SiDassaultsystemes, SiNasa } from 'react-icons/si';
 import { PiCertificateLight } from "react-icons/pi";
 import { url } from 'inspector';
 import SectionHeading from '../components/SectionHeading';
@@ -145,6 +145,18 @@ const skillsData = [
         tags: ['Quantum Computing', 'Quantum Algorithms'],
         url: '/assets/Certificate_quantum_computing.pdf'
 
+    },
+    {
+        id: 13,
+        category: 'Certificates',
+        name: 'NASA Open Science',
+        logoIcon: SiNasa,
+        description: 'NASA Open Science Essentials',
+        text: 'Digital badge from NASA Open Science (Science Mission Directorate) for open science practices: open data, open code, open results and data management plans.',
+        date: '2026',
+        linkText: 'Verify on Credly',
+        tags: ['Open Science', 'Open Data', 'Open Code'],
+        url: 'https://www.credly.com/badges/36bcc720-a2b2-4266-ba9b-542cf6393bf5'
     }
 ];
 
@@ -276,7 +288,9 @@ const Skill: React.FC<SkillProps> = ({ skill }) => {
                             transition="background-color 0.2s ease, color 0.2s ease"
                             _hover={{ bg: 'gray.600', color: 'white' }}
                         >
-                            <Box as={FaLinkedin} boxSize="1em" color="#0A66C2" />
+                            {skill.url?.includes('linkedin.com')
+                                ? <Box as={FaLinkedin} boxSize="1em" color="#0A66C2" />
+                                : <Box as={FaCertificate} boxSize="1em" color="gray.300" />}
                             <Box>{skill.linkText}</Box>
                         </HStack>
                     )}
