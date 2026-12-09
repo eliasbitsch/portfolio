@@ -1,6 +1,6 @@
 {
-  "name": "my-next-chakra-ts-app",
-  "version": "0.1.0",
+  "name": "portfolio",
+  "version": "1.0.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
