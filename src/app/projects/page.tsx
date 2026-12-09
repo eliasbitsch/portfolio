@@ -465,8 +465,8 @@ export default function Projects() {
               />
             </Box>
             <Box p={4}>
-              <Text fontWeight="bold" fontSize="xl" mb={2}>{project.title}</Text>
-              <Text fontSize="md" color="gray.400" mb={4}>{project.description}</Text>
+              <Text fontWeight="700" fontSize="xl" letterSpacing="-0.01em" lineHeight="short" mb={2}>{project.title}</Text>
+              <Text fontSize="md" fontWeight="400" color="gray.300" lineHeight="1.65" mb={4}>{project.description}</Text>
               <Wrap>
                 {project.tags.map(tag => (
                   <WrapItem key={tag}>

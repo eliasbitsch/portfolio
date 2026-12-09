@@ -123,15 +123,19 @@ const PublicationCard: React.FC<{ publication: Publication }> = ({ publication }
         >
             <VStack align="stretch" mb={3}>
                 <HStack spacing={3} justify="space-between" align="flex-start">
-                    <Box fontSize={{ base: 'md', md: 'xl' }} fontWeight="bold" color="white">
+                    <Box fontSize={{ base: 'md', md: 'xl' }} fontWeight="700" letterSpacing="-0.01em" lineHeight="short" color="white">
                         {publication.title}
                     </Box>
-                    <Box color="gray.500" fontSize={{ base: 'sm', md: 'md' }} flexShrink={0}>
+                    <Box color="gray.500" fontSize="sm" fontWeight="500" flexShrink={0}>
                         {publication.date}
                     </Box>
                 </HStack>
-                <Box fontSize="sm" color="gray.400" mt={1}>
-                    {publication.authors}
+                <Box fontSize="sm" fontWeight="400" color="gray.400" mt={1}>
+                    {publication.authors.split(/(Elias Bitsch)/).map((teil, i) =>
+                        teil === 'Elias Bitsch'
+                            ? <Box as="span" key={i} fontWeight="600" color="gray.200">{teil}</Box>
+                            : teil
+                    )}
                 </Box>
                 <Stack
                     direction={{ base: 'column', md: 'row' }}
@@ -147,7 +151,7 @@ const PublicationCard: React.FC<{ publication: Publication }> = ({ publication }
                     >
                         {publication.status}
                     </Tag>
-                    <Box fontSize="sm" color="gray.300">
+                    <Box fontSize={{ base: 'sm', md: 'md' }} fontWeight="500" color="#93A5FA">
                         {publication.venue}
                     </Box>
                 </Stack>

@@ -193,6 +193,47 @@ interface SkillProps {
     };
 }
 
+/* Logos haben sehr unterschiedliche Seitenverhaeltnisse (Elektrobit fast
+   quadratisch, Diakonie 7:1). Gleiche Hoehe laesst breite Wortmarken riesig
+   wirken, gleiche Breite macht quadratische winzig. Deshalb bekommt jedes
+   Logo dieselbe Flaeche: Hoehe = sqrt(Flaeche / Seitenverhaeltnis), in einem
+   fuer alle gleich grossen weissen Feld. */
+const LOGO_FLAECHE = 2000; // px^2, ein quadratisches Logo wird so 40 x 40 (Hoechstmass)
+const LOGO_MAX_W = 100;
+const LOGO_MAX_H = 40;
+
+// Seitenverhaeltnis (Breite / Hoehe) aus viewBox bzw. Pixelgroesse der
+// Dateien. Fest eingetragen, weil SVGs ohne width/height im Browser keine
+// auslesbare Groesse haben. Neues Logo: hier eintragen.
+const LOGO_VERHAELTNIS: Record<string, number> = {
+    '/logos/ait.svg': 280 / 82.9,
+    '/logos/diakonie.svg': 302 / 44,
+    '/logos/mars.svg': 138 / 40,
+    '/logos/technikum-wien.svg': 438.4 / 275.57,
+    '/logos/htl-eisenstadt.svg': 1,
+    '/logos/elektrobit.png': 1,
+    '/logos/gymnasium-neusiedl.png': 1,
+};
+
+const LogoImage: React.FC<{ src: string; alt: string }> = ({ src, alt }) => {
+    const verhaeltnis = LOGO_VERHAELTNIS[src] ?? 1;
+    let h = Math.sqrt(LOGO_FLAECHE / verhaeltnis);
+    let w = h * verhaeltnis;
+    const faktor = Math.min(1, LOGO_MAX_W / w, LOGO_MAX_H / h);
+    w *= faktor;
+    h *= faktor;
+    return (
+        <Image
+            src={src}
+            alt={alt}
+            width={`${Math.round(w)}px`}
+            height={`${Math.round(h)}px`}
+            objectFit="contain"
+            display="block"
+        />
+    );
+};
+
 const Skill: React.FC<SkillProps> = ({ skill }) => {
     const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
 
@@ -230,29 +271,15 @@ const Skill: React.FC<SkillProps> = ({ skill }) => {
                                 <Box
                                     bg="white"
                                     borderRadius="md"
-                                    px={2}
-                                    py={1}
                                     flexShrink={0}
                                     display="flex"
                                     alignItems="center"
                                     justifyContent="center"
-                                    minWidth="64px"
-                                    maxWidth="100%"
+                                    width="112px"
                                     height="52px"
                                 >
-                                    {/* Breite Wortmarken (Diakonie ist 7:1) schrumpfen
-                                        auf schmalen Handys mit, statt aus der Karte zu ragen */}
                                     {skill.logo ? (
-                                        <Image
-                                            src={skill.logo}
-                                            alt={`${skill.name} logo`}
-                                            maxHeight="38px"
-                                            maxWidth="100%"
-                                            width="auto"
-                                            height="auto"
-                                            objectFit="contain"
-                                            display="block"
-                                        />
+                                        <LogoImage src={skill.logo} alt={`${skill.name} logo`} />
                                     ) : (
                                         skill.logoIcon && (
                                             <Box as={skill.logoIcon} size="34px" color="gray.800" />
@@ -262,7 +289,8 @@ const Skill: React.FC<SkillProps> = ({ skill }) => {
                             )}
                             <Box
                                 fontSize={{ base: 'lg', sm: 'xl', md: '2xl' }}
-                                fontWeight="bold"
+                                fontWeight="700"
+                                letterSpacing="-0.01em"
                                 color="white"
                                 lineHeight="short"
                                 minW={0}
@@ -271,14 +299,14 @@ const Skill: React.FC<SkillProps> = ({ skill }) => {
                                 {skill.name}
                             </Box>
                         </HStack>
-                        <Box color="gray.500" fontSize={{ base: 'sm', md: 'md' }} whiteSpace="nowrap">
+                        <Box color="gray.500" fontSize="sm" fontWeight="500" whiteSpace="nowrap">
                             {skill.date}
                         </Box>
                     </Flex>
-                    <Box fontSize="sm" fontWeight="semibold" color="gray.400" mt={1}>
+                    <Box fontSize={{ base: 'sm', md: 'md' }} fontWeight="500" color="#93A5FA" mt={1}>
                         {skill.description}
                     </Box>
-                    <Box fontSize="sm" mt={1}>
+                    <Box fontSize={{ base: 'sm', md: 'md' }} fontWeight="400" color="gray.300" lineHeight="1.65" mt={1}>
                         {skill.text}
                     </Box>
                     {/* Ein Foto sagt bei so einem Eintrag mehr als die Zeile
