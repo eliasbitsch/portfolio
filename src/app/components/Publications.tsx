@@ -15,6 +15,11 @@ interface Publication {
     date: string;
     tags: string[];
     url?: string;
+    urlLabel?: string;
+    // Angenommene Fassung mit IEEE-Hinweis (IEEE erlaubt sie auf der eigenen
+    // Website). Ist sie gesetzt, bekommt die Karte sichtbare Links statt
+    // eines unsichtbaren Links ueber die ganze Flaeche.
+    pdf?: string;
 }
 
 const publications: Publication[] = [
@@ -53,6 +58,8 @@ const publications: Publication[] = [
         date: '2026',
         tags: ['Mixed Reality', 'Teleoperation', 'ROS 2', 'Hand Tracking', 'ISO/TS 15066'],
         url: 'https://sites.google.com/view/xr-spro2026/',
+        urlLabel: 'Workshop',
+        pdf: '/papers/MetaMove_XR-SPro_2026.pdf',
     },
 ];
 
@@ -152,8 +159,45 @@ const PublicationCard: React.FC<{ publication: Publication }> = ({ publication }
                     </Tag>
                 ))}
             </Wrap>
+            {publication.pdf && (
+                <HStack spacing={3} mt={4}>
+                    <Link
+                        href={publication.pdf}
+                        isExternal
+                        px={3}
+                        py={1}
+                        borderRadius="full"
+                        bg="#3C5AF0"
+                        color="white"
+                        fontSize="sm"
+                        fontWeight="semibold"
+                        _hover={{ textDecoration: 'none', bg: '#2F48C8' }}
+                    >
+                        PDF
+                    </Link>
+                    {publication.url && (
+                        <Link
+                            href={publication.url}
+                            isExternal
+                            px={3}
+                            py={1}
+                            borderRadius="full"
+                            border="1px solid"
+                            borderColor="gray.500"
+                            color="gray.200"
+                            fontSize="sm"
+                            fontWeight="semibold"
+                            _hover={{ textDecoration: 'none', borderColor: 'gray.300' }}
+                        >
+                            {publication.urlLabel ?? 'Link'}
+                        </Link>
+                    )}
+                </HStack>
+            )}
         </Box>
     );
+
+    if (publication.pdf) return card;
 
     return publication.url ? (
         <Link href={publication.url} isExternal _hover={{ textDecoration: 'none' }}>
