@@ -108,6 +108,9 @@ const skillsData = [
         text: 'Presented MetaMove at the XR-SPro workshop of the IEEE International Symposium on Mixed and Augmented Reality in Bari, followed by a hands-on demo where attendees steered a virtual GoFa cobot in mixed reality with their bare hands.',
         date: '2026',
         photo: '/images/ismar-2026.jpg',
+        // Die Vortragenden stehen rechts im Bild: auf schmalen Karten (Handy)
+        // dorthin schieben, statt die Mitte der Folie zu zeigen.
+        photoPosition: '78% 55%',
         linkText: 'Workshop programme',
         tags: ['Mixed Reality', 'Conference', 'Paper', 'Demo'],
         url: 'https://sites.google.com/view/xr-spro2026/program',
@@ -185,6 +188,7 @@ interface SkillProps {
         logo?: string;
         logoIcon?: React.ElementType;
         photo?: string;
+        photoPosition?: string;
         linkText?: string;
     };
 }
@@ -314,7 +318,7 @@ const Skill: React.FC<SkillProps> = ({ skill }) => {
                             width="100%"
                             height={{ base: '200px', md: '280px' }}
                             objectFit="cover"
-                            objectPosition="center 35%"
+                            objectPosition={skill.photoPosition ?? 'center 35%'}
                             borderRadius="md"
                         />
                     )}
