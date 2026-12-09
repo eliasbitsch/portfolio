@@ -101,19 +101,20 @@ const skillsData = [
         url: 'https://www.gymnasium-neusiedl.at/'
     },
     {
-        id: 12,
-        category: 'Service',
-        name: 'UAS Technikum Wien',
-        description: 'Tour guide, open days',
-        logo: '/logos/technikum-wien.svg',
-        text: 'Showing prospective students around the robotics labs at the open days: what the machines do, what you learn on them, and what the degree actually looks like from the inside.',
-        date: '2023 - 2025',
-        tags: ['Outreach', 'Robotics', 'Teaching'],
-        url: 'https://www.technikum-wien.at/',
+        id: 14,
+        category: 'Conferences & Service',
+        name: 'IEEE ISMAR 2026',
+        description: 'Paper presentation and live demo, XR-SPro workshop',
+        text: 'Presented MetaMove at the XR-SPro workshop of the IEEE International Symposium on Mixed and Augmented Reality in Bari, followed by a hands-on demo where attendees teleoperated the robot with their bare hands.',
+        date: '2026',
+        photo: '/images/ismar-2026.jpg',
+        linkText: 'Workshop programme',
+        tags: ['Mixed Reality', 'Conference', 'Paper', 'Demo'],
+        url: 'https://sites.google.com/view/xr-spro2026/program',
     },
     {
         id: 11,
-        category: 'Service',
+        category: 'Conferences & Service',
         name: 'IEEE ICRA 2026',
         description: 'Student volunteer',
         text: 'Student volunteer at the IEEE International Conference on Robotics and Automation in Vienna, the largest annual conference in robotics.',
@@ -122,6 +123,17 @@ const skillsData = [
         linkText: 'View on LinkedIn',
         tags: ['Robotics', 'Conference', 'Volunteering'],
         url: 'https://www.linkedin.com/posts/uas-technikum-wien_changeourtomorrow-fhtechnikumwien-uastechnikumwien-activity-7477768452665937921-4nVw',
+    },
+    {
+        id: 12,
+        category: 'Conferences & Service',
+        name: 'UAS Technikum Wien',
+        description: 'Tour guide, open days',
+        logo: '/logos/technikum-wien.svg',
+        text: 'Showing prospective students around the robotics labs at the open days: what the machines do, what you learn on them, and what the degree actually looks like from the inside.',
+        date: '2023 - 2025',
+        tags: ['Outreach', 'Robotics', 'Teaching'],
+        url: 'https://www.technikum-wien.at/',
     },
     {
         id: 6,
@@ -332,7 +344,7 @@ export default function About() {
     // Get unique categories from the skills data
     // Reihenfolge fest vorgeben statt aus den Daten ableiten: Career
     // zuerst, weil das die Frage ist, die zuerst gestellt wird.
-    const reihenfolge = ['Career', 'Education', 'Service', 'Certificates'];
+    const reihenfolge = ['Career', 'Conferences & Service', 'Education', 'Certificates'];
     const vorhanden = Array.from(new Set(skillsData.map(skill => skill.category)));
     const uniqueCategories = [
         ...reihenfolge.filter(c => vorhanden.includes(c)),
@@ -385,7 +397,9 @@ export default function About() {
                         Technical assistant at the AIT Center for Technology Experience and
                         Robotics Engineering master&apos;s student at UAS Technikum Wien. Most of
                         my work happens between a lab bench and a robot cell: building the thing,
-                        then putting it in front of the people who are supposed to use it.
+                        then putting it in front of the people who are supposed to use it. In 2026
+                        I presented MetaMove at IEEE ISMAR in Bari and volunteered at IEEE ICRA in
+                        Vienna.
                     </Box>
                 </Flex>
             </Box>
@@ -406,7 +420,7 @@ export default function About() {
                         category === 'Career' ? <FaBriefcase style={{ color: 'white', fontSize: '1.5em' }} /> :
                             category === 'Education' ? <FaGraduationCap style={{ color: 'white', fontSize: '2em' }} /> :
                                 category === 'Certificates' ? <PiCertificateLight style={{ color: 'white', fontSize: '2em' }} /> :
-                                    category === 'Service' ? <FaHandsHelping style={{ color: 'white', fontSize: '1.5em' }} /> :
+                                    category === 'Conferences & Service' ? <FaHandsHelping style={{ color: 'white', fontSize: '1.5em' }} /> :
                                         null;
 
                     return (
