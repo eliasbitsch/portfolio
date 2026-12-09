@@ -151,12 +151,12 @@ const skillsData = [
         category: 'Certificates',
         name: 'NASA Open Science',
         logoIcon: SiNasa,
-        description: 'NASA Open Science Essentials',
-        text: 'Digital badge from NASA Open Science (Science Mission Directorate) for open science practices: open data, open code, open results and data management plans.',
+        description: 'NASA Open Science 101',
+        text: 'Full NASA Open Science 101 curriculum (Science Mission Directorate), including Open Science Essentials: open data, open code, open results, data management plans and licensing.',
         date: '2026',
         linkText: 'Verify on Credly',
         tags: ['Open Science', 'Open Data', 'Open Code'],
-        url: 'https://www.credly.com/badges/36bcc720-a2b2-4266-ba9b-542cf6393bf5'
+        url: 'https://www.credly.com/badges/5f910d40-39ba-4d4b-84ba-aa4272e13e87'
     }
 ];
 
