@@ -4,7 +4,8 @@ import React, { useState } from 'react';
 import { HStack, Tag, TagLabel, TagLeftIcon, Box, SimpleGrid, Wrap, WrapItem, Text } from '@chakra-ui/react';
 import { FaMicrochip, FaGears, FaRaspberryPi, FaWifi, FaEye, FaAws, FaJava, FaBolt, FaLaptopCode, FaBook, FaWrench } from 'react-icons/fa6';
 import { FaTools, FaVrCardboard, FaRobot } from "react-icons/fa";
-import { SiTailwindcss, SiCplusplus, SiPython, SiRos, SiLinux, SiGnubash, SiDocker, SiOpencv, SiC, SiJavascript, SiTypescript, SiHtml5, SiCss3, SiSass, SiNextdotjs, SiReact, SiMysql, SiArduino, SiEasyeda, SiAutodesk, SiGit, SiJenkins, SiWireshark, SiKalilinux, SiUnity, SiThreedotjs, SiCsharp } from 'react-icons/si';
+import { SiTailwindcss, SiCplusplus, SiPython, SiRos, SiLinux, SiGnubash, SiDocker, SiOpencv, SiC, SiJavascript, SiTypescript, SiHtml5, SiCss, SiSass, SiNextdotjs, SiReact, SiMysql, SiArduino, SiEasyeda, SiAutodesk, SiGit, SiJenkins, SiWireshark, SiKalilinux, SiUnity, SiThreedotjs } from 'react-icons/si';
+import { TbBrandCSharp } from 'react-icons/tb';
 import { MdElectricBolt, MdFactory } from "react-icons/md";
 import { RiJavascriptFill } from "react-icons/ri";
 import { PiDotsThreeBold } from "react-icons/pi";
@@ -39,14 +40,14 @@ const skillsData = [
         { id: 11, category: 'Programming', name: 'JavaScript', description: 'Web development', icon: RiJavascriptFill },
         { id: 12, category: 'Programming', name: 'TypeScript', description: 'Web development', icon: SiTypescript },
         { id: 13, category: 'Programming', name: 'HTML', description: 'Web development', icon: SiHtml5 },
-        { id: 14, category: 'Programming', name: 'CSS', description: 'Web development', icon: SiCss3 },
+        { id: 14, category: 'Programming', name: 'CSS', description: 'Web development', icon: SiCss },
         { id: 17, category: 'Programming', name: 'Next.js', description: 'Web development', icon: SiNextdotjs },
         { id: 18, category: 'Programming', name: 'React Native', description: 'Mobile app development', icon: SiReact },
         { id: 19, category: 'Programming', name: 'SQL', description: 'Database management', icon: SiMysql },
         { id: 34, category: 'Electronics', name: 'Soldering', description: 'Electronics assembly', icon: MdElectricBolt },
         { id: 35, category: 'Electronics', name: 'EasyEDA', description: 'PCB design', icon: FaMicrochip },
         { id: 36, category: 'Electronics', name: 'Arduino', description: 'Arduino related', icon: SiArduino },
-        { id: 37, category: 'Programming', name: 'C#', description: 'Game & application development', icon: SiCsharp },
+        { id: 37, category: 'Programming', name: 'C#', description: 'Game & application development', icon: TbBrandCSharp },
         { id: 38, category: 'Programming', name: 'Unity', description: 'Game engine & VR development', icon: SiUnity },
         { id: 39, category: 'Programming', name: 'VR Development', description: 'Virtual reality applications', icon: FaVrCardboard },
         { id: 40, category: 'Tools', name: 'ABB Robot Studio', description: 'Robot simulation & programming', icon: FaRobot },

@@ -1,3 +1,5 @@
+'use client';
+
 import React from 'react';
 import { Text, Box, Link } from '@chakra-ui/react';
 import NextLink from 'next/link';

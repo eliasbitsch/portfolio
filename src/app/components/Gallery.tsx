@@ -309,7 +309,7 @@ export default function Gallery({
                         transition={{ duration: 0.18 }}
                     >
                         <MotionBox
-                            onClick={e => e.stopPropagation()}
+                            onClick={(e: React.MouseEvent) => e.stopPropagation()}
                             maxWidth="min(1400px, 100%)"
                             maxHeight="100%"
                             display="flex"

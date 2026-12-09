@@ -130,8 +130,8 @@ export default function VideoPlayer({
                 muted
                 playsInline
                 preload="auto"
-                onTimeUpdate={e => setZeit((e.target as HTMLVideoElement).currentTime)}
-                onLoadedMetadata={e => setDauer((e.target as HTMLVideoElement).duration)}
+                onTimeUpdate={(e: React.SyntheticEvent<HTMLVideoElement>) => setZeit(e.currentTarget.currentTime)}
+                onLoadedMetadata={(e: React.SyntheticEvent<HTMLVideoElement>) => setDauer(e.currentTarget.duration)}
                 onPlay={() => setLaeuft(true)}
                 onPause={() => setLaeuft(false)}
                 onPointerDown={runter}
