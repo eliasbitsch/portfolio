@@ -105,7 +105,7 @@ const skillsData = [
         category: 'Conferences & Service',
         name: 'IEEE ISMAR 2026',
         description: 'Paper presentation and live demo, XR-SPro workshop',
-        text: 'Presented MetaMove at the XR-SPro workshop of the IEEE International Symposium on Mixed and Augmented Reality in Bari, followed by a hands-on demo where attendees teleoperated the robot with their bare hands.',
+        text: 'Presented MetaMove at the XR-SPro workshop of the IEEE International Symposium on Mixed and Augmented Reality in Bari, followed by a hands-on demo where attendees steered a virtual GoFa cobot in mixed reality with their bare hands.',
         date: '2026',
         photo: '/images/ismar-2026.jpg',
         linkText: 'Workshop programme',
