@@ -315,3 +315,19 @@ test.describe('Publikationen', () => {
     });
 });
 
+test.describe('Gummiband', () => {
+    test('laesst Strg + Rad (Zoomen) am Seitenanfang durch', async ({ page }, info) => {
+        test.skip(info.project.name !== 'desktop', 'Gummiband laeuft nur mit Maus');
+        await page.goto('/');
+        await page.evaluate(() => window.scrollTo(0, 0));
+        const rad = (strg: boolean) =>
+            page.evaluate(strg => {
+                const e = new WheelEvent('wheel', { deltaY: -100, ctrlKey: strg, cancelable: true, bubbles: true });
+                document.body.dispatchEvent(e);
+                return e.defaultPrevented;
+            }, strg);
+        // Erst warten, bis das Gummiband greift, sonst prueft der Test nichts.
+        await expect.poll(() => rad(false)).toBe(true);
+        expect(await rad(true)).toBe(false);
+    });
+});

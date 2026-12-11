@@ -84,6 +84,9 @@ export default function OverscrollBounce() {
             window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 1;
 
         const onWheel = (e: WheelEvent) => {
+            // Strg + Rad ist Zoomen (auch Pinch am Touchpad). Das darf am
+            // Seitenanfang oder -ende nicht verschluckt werden.
+            if (e.ctrlKey || e.metaKey) return;
             const pullingUp = e.deltaY < 0 && atTop();
             const pullingDown = e.deltaY > 0 && atBottom();
 
