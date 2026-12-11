@@ -242,7 +242,7 @@ test.describe('Lightbox', () => {
                 ziel.scrollIntoView({ block: 'center' });
                 await new Promise(r => setTimeout(r, 400));
                 const el = ziel.querySelector('img, video') as HTMLImageElement | HTMLVideoElement;
-                const aufKarte = ((el as HTMLVideoElement).currentSrc || (el as HTMLImageElement).src)
+                const aufKarte = (el.currentSrc || el.src)
                     .replace(/_t\.jpg$/, '.jpg')
                     .split('/')
                     .pop();
@@ -254,7 +254,7 @@ test.describe('Lightbox', () => {
                 });
                 if (!ov) return { seite, fehler: 'Lightbox oeffnet nicht' };
                 const g = ov.querySelector('img, video') as HTMLImageElement | HTMLVideoElement;
-                const inGross = ((g as HTMLVideoElement).currentSrc || (g as HTMLImageElement).src)
+                const inGross = (g.currentSrc || g.src)
                     .split('/')
                     .pop();
                 const schliessen = ov.querySelector('[aria-label="Schliessen"]') as HTMLElement;
