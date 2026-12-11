@@ -21,8 +21,14 @@ export default function LazyVideo({ src, poster }: { src: string; poster: string
     useEffect(() => {
         const el = v.current;
         if (!el) return;
+        // Schnell durchgescrollt: pause() bricht das laufende play() ab, und
+        // dessen Fehler kommt erst an, wenn das Video schon wieder draussen
+        // ist. Ohne diese Abfrage wurde dann neu geladen und ausserhalb des
+        // Fensters abgespielt.
+        let sichtbar = false;
         const beobachter = new IntersectionObserver(
             ([e]) => {
+                sichtbar = e.isIntersecting;
                 if (e.isIntersecting) {
                     if (!el.src) el.src = src;
                     // play() selbst stoesst das Laden an. Auf
@@ -32,9 +38,12 @@ export default function LazyVideo({ src, poster }: { src: string; poster: string
                     // play(), und nur wenn das scheitert, nach dem Laden
                     // noch einmal versuchen.
                     el.play().catch(() => {
+                        if (!sichtbar) return;
                         el.addEventListener(
                             'loadeddata',
-                            () => el.play().catch(() => undefined),
+                            () => {
+                                if (sichtbar) el.play().catch(() => undefined);
+                            },
                             { once: true },
                         );
                         el.load();

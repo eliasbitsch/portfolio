@@ -85,9 +85,17 @@ function Projekt({ projekt, medien: alle, erstes }: { projekt: ReelProject; medi
         return () => beobachter.disconnect();
     }, []);
 
+    // Aktueller Stand fuer verspaetete play()-Fehler: wurde inzwischen
+    // weitergewischt, darf das alte Video nicht neu laden und anlaufen.
+    const aktiv = useRef({ sichtbar, seite });
+    useEffect(() => {
+        aktiv.current = { sichtbar, seite };
+    }, [sichtbar, seite]);
+
     useEffect(() => {
         const el = wurzel.current;
         if (!el) return;
+        const nochDran = (i: number) => aktiv.current.sichtbar && aktiv.current.seite === i;
         // Nicht die Videos durchzaehlen: zwischen ihnen liegen Bilder,
         // und dann stimmt die laufende Nummer nicht mehr mit der Seite
         // ueberein. Jedes Video traegt deshalb seine Seitennummer selbst.
@@ -100,9 +108,12 @@ function Projekt({ projekt, medien: alle, erstes }: { projekt: ReelProject; medi
                 // will. Also immer zuerst play(), und nur wenn das scheitert,
                 // nach dem Laden noch einmal versuchen.
                 v.play().catch(() => {
+                    if (!nochDran(i)) return;
                     v.addEventListener(
                         'loadeddata',
-                        () => v.play().catch(() => undefined),
+                        () => {
+                            if (nochDran(i)) v.play().catch(() => undefined);
+                        },
                         { once: true },
                     );
                     v.load();
