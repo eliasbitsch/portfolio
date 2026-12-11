@@ -295,4 +295,23 @@ test.describe('Publikationen', () => {
             expect(text, `"${geheim}" gehoert nicht auf die oeffentliche Seite`).not.toContain(geheim);
         }
     });
+
+    test('liefert vertrauliche Namen auch nicht im HTML oder JavaScript aus', async ({ page, request }) => {
+        // Der sichtbare Text reicht nicht: was in einer Datenliste steht,
+        // landet im ausgelieferten Bundle, auch wenn keine Karte es zeigt.
+        await page.goto('/');
+        const urls = await page.evaluate(() =>
+            Array.from(document.querySelectorAll('script[src]')).map(s => (s as HTMLScriptElement).src),
+        );
+        const quellen = [await page.content()];
+        for (const url of urls) {
+            if (!url.startsWith(new URL(page.url()).origin)) continue;
+            quellen.push(await (await request.get(url)).text());
+        }
+        const alles = quellen.join('\n');
+        for (const geheim of ['Crayler', 'crayler', 'vibrotactile', 'Waschbecken', 'Limits of Plausibility', 'Perceptual Stressor', 'What Error Is It Now']) {
+            expect(alles, `"${geheim}" steht im ausgelieferten Code`).not.toContain(geheim);
+        }
+    });
 });
+
