@@ -6,7 +6,6 @@ import { useInView } from 'react-intersection-observer';
 import { FaReact, FaBriefcase, FaGraduationCap, FaCertificate, FaAtom, FaHandsHelping, FaLinkedin } from 'react-icons/fa'; // Importing the React icon
 import { SiDassaultsystemes, SiNasa } from 'react-icons/si';
 import { PiCertificateLight } from "react-icons/pi";
-import { url } from 'inspector';
 import SectionHeading from '../components/SectionHeading';
 
 
