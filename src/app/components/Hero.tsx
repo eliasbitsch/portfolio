@@ -81,8 +81,9 @@ export default function Hero() {
                 </TooltipTrigger>
                 <TooltipContent
                   side="bottom"
-                  sideOffset={8}
-                  className="rounded-sm bg-gray-800 px-2 py-0.5 text-sm font-medium text-white shadow-md [&_svg]:hidden"
+                  sideOffset={6} /* measured gap of the former Chakra tooltip */
+                  showArrow={false}
+                  className="rounded-sm bg-gray-800 px-2 py-0.5 text-sm font-medium text-white shadow-md"
                 >
                   {label}
                 </TooltipContent>
