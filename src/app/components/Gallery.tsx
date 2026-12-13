@@ -1,7 +1,9 @@
 'use client';
 
-import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { Box, HStack, IconButton, Portal } from '@chakra-ui/react';
+import React, { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { createPortal } from 'react-dom';
+import { Button } from '@/components/ui/button';
+import { cn } from '@/lib/utils';
 import { AnimatePresence, motion } from 'framer-motion';
 import VideoPlayer from './VideoPlayer';
 
@@ -21,7 +23,18 @@ import VideoPlayer from './VideoPlayer';
    einen Lautsprecher-Knopf, sonst bleibt alles stumm wie bisher. */
 export type MediaItem = { src: string; thumb: string; type: 'image' | 'video'; ton?: boolean };
 
-const MotionBox = motion(Box);
+// Former Chakra IconButton, size md, variant ghost, white on the dark backdrop.
+const lightboxBtn = 'size-10 min-w-10 rounded-md p-0 text-base font-semibold text-white hover:bg-white/8 hover:text-white dark:hover:bg-white/8';
+
+/* Renders into document.body after mount, like the former Chakra Portal. */
+function BodyPortal({ children }: { children: React.ReactNode }) {
+    const imBrowser = useSyncExternalStore(
+        () => () => undefined,
+        () => true,
+        () => false,
+    );
+    return imBrowser ? createPortal(children, document.body) : null;
+}
 
 export default function Gallery({
     items,
@@ -99,184 +112,85 @@ export default function Gallery({
     return (
         <>
             {hero && (
-                <Box position="relative">
-                <Box
+                <div className="relative">
+                <div
                     ref={spur}
                     onScroll={() => {
                         const el = spur.current;
                         if (el) setSeite(Math.round(el.scrollLeft / el.clientWidth));
                     }}
-                    display="flex"
-                    height="300px"
-                    overflowX="auto"
-                    overflowY="hidden"
-                    borderTopRadius="lg"
-                    sx={{
-                        scrollSnapType: 'x mandatory',
-                        scrollbarWidth: 'none',
-                        '&::-webkit-scrollbar': { display: 'none' },
-                        overscrollBehaviorX: 'contain',
-                    }}
+                    className="flex h-[300px] snap-x snap-mandatory overflow-x-auto overflow-y-hidden overscroll-x-contain rounded-t-lg [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
                 >
                     {seiten.map((m, i) => (
-                        <Box
+                        <div
                             key={m ? m.src : 'hero'}
-                            flexShrink={0}
-                            width="100%"
-                            height="100%"
-                            position="relative"
-                            scrollSnapAlign="start"
-                            scrollSnapStop="always"
-                            overflow="hidden"
-                            cursor="zoom-in"
+                            className="relative h-full w-full shrink-0 cursor-zoom-in snap-start snap-always overflow-hidden"
                             onClick={() => setOpen(i)}
                         >
                             {m === null ? (
                                 hero
-                            ) : m.type === 'video' ? (
-                                /* Nur das Standbild zeigen. Das Video
-                                   selbst laeuft in der Lightbox, hier
-                                   wuerde es nur Bandbreite kosten. */
-                                <Box
-                                    as="img"
-                                    src={m.thumb}
-                                    alt=""
-                                    loading="lazy"
-                                    width="100%"
-                                    height="100%"
-                                    objectFit="cover"
-                                />
                             ) : (
-                                <Box
-                                    as="img"
-                                    src={m.thumb}
-                                    alt=""
-                                    loading="lazy"
-                                    width="100%"
-                                    height="100%"
-                                    objectFit="cover"
-                                />
+                                /* Bei Videos nur das Standbild zeigen. Das
+                                   Video selbst laeuft in der Lightbox, hier
+                                   wuerde es nur Bandbreite kosten. */
+                                // eslint-disable-next-line @next/next/no-img-element -- plain img as before
+                                <img src={m.thumb} alt="" loading="lazy" className="h-full w-full object-cover" />
                             )}
-                        </Box>
+                        </div>
                     ))}
-                </Box>
+                </div>
 
                 {/* Zaehler oben rechts, so wie bei Instagram. Sagt sofort,
                     wie viel noch kommt, ohne dass man die Punkte zaehlen
                     muss. */}
                 {seiten.length > 1 && (
-                    <Box
-                        position="absolute"
-                        top="10px"
-                        right="10px"
-                        px={2.5}
-                        py={1}
-                        borderRadius="full"
-                        bg="blackAlpha.700"
-                        backdropFilter="blur(6px)"
-                        fontSize="xs"
-                        fontWeight="medium"
-                        color="white"
-                        pointerEvents="none"
-                        zIndex={2}
-                    >
+                    <div className="pointer-events-none absolute top-2.5 right-2.5 z-[2] rounded-full bg-black/64 px-2.5 py-1 text-xs font-medium text-white backdrop-blur-[6px]">
                         {seite + 1} / {seiten.length}
-                    </Box>
+                    </div>
                 )}
 
                 {/* Punkte im Bild, so wie man es von Instagram kennt. Sie
                     sagen zugleich, dass es seitlich weitergeht, und
                     brauchen keine eigene Zeile unter der Karte. */}
                 {seiten.length > 1 && seiten.length <= 8 && (
-                    <HStack
-                        position="absolute"
-                        bottom="12px"
-                        left="50%"
-                        transform="translateX(-50%)"
-                        spacing={1.5}
-                        px={2.5}
-                        py={1.5}
-                        borderRadius="full"
-                        bg="blackAlpha.600"
-                        backdropFilter="blur(6px)"
-                        pointerEvents="none"
-                    >
-                        {seiten.length <= 8 ? (
-                            seiten.map((_, i) => (
-                                <Box
-                                    key={i}
-                                    width={i === seite ? '16px' : '6px'}
-                                    height="6px"
-                                    borderRadius="full"
-                                    bg={i === seite ? 'white' : 'whiteAlpha.600'}
-                                    transition="width 0.25s cubic-bezier(0.16,1,0.3,1), background-color 0.25s"
-                                />
-                            ))
-                        ) : null}
-                    </HStack>
+                    <div className="pointer-events-none absolute bottom-3 left-1/2 flex -translate-x-1/2 flex-row items-center gap-1.5 rounded-full bg-black/48 px-2.5 py-1.5 backdrop-blur-[6px]">
+                        {seiten.map((_, i) => (
+                            <div
+                                key={i}
+                                className={cn(
+                                    'h-1.5 rounded-full transition-[width,background-color] duration-[250ms] ease-[cubic-bezier(0.16,1,0.3,1),ease]',
+                                    i === seite ? 'w-4 bg-white' : 'w-1.5 bg-white/48'
+                                )}
+                            />
+                        ))}
+                    </div>
                 )}
-                </Box>
+                </div>
             )}
 
             {!hero && (
-            <HStack
-                mt={4}
-                spacing={2}
-                overflowX="auto"
-                pb={2}
-                sx={{
-                    scrollbarWidth: 'thin',
-                    '&::-webkit-scrollbar': { height: '6px' },
-                    '&::-webkit-scrollbar-thumb': { background: '#4A5568', borderRadius: '3px' },
-                }}
-            >
+            <div className="mt-4 flex flex-row items-center gap-2 overflow-x-auto pb-2 [scrollbar-width:thin] [&::-webkit-scrollbar]:h-1.5 [&::-webkit-scrollbar-thumb]:rounded-[3px] [&::-webkit-scrollbar-thumb]:bg-[#4A5568]">
                 {ohneDoppel.map((m, i) => (
-                    <Box
+                    <button
                         key={m.src}
-                        as="button"
+                        type="button"
                         onClick={() => (hero ? zuSeite(i + 1) : setOpen(i))}
                         aria-label={`${title}, Bild ${i + 1} von ${anzahl} vergroessern`}
-                        flexShrink={0}
-                        position="relative"
-                        width="86px"
-                        height="64px"
-                        borderRadius="md"
-                        overflow="hidden"
-                        border="1px solid"
-                        borderColor={hero && seite === i + 1 ? '#3C5AF0' : 'whiteAlpha.300'}
-                        transition="transform 0.18s cubic-bezier(0.16,1,0.3,1), border-color 0.18s"
-                        _hover={{ transform: 'translateY(-2px)', borderColor: '#3C5AF0' }}
-                    >
-                        <Box
-                            as="img"
-                            src={m.thumb}
-                            alt=""
-                            loading="lazy"
-                            width="100%"
-                            height="100%"
-                            objectFit="cover"
-                            display="block"
-                        />
-                        {m.type === 'video' && (
-                            <Box
-                                position="absolute"
-                                top={0}
-                                right={0}
-                                bottom={0}
-                                left={0}
-                                display="flex"
-                                alignItems="center"
-                                justifyContent="center"
-                                bg="blackAlpha.400"
-                                color="white"
-                                fontSize="lg"
-                            >
-                                ▶
-                            </Box>
+                        className={cn(
+                            'relative h-16 w-[86px] shrink-0 overflow-hidden rounded-md border border-solid transition-[transform,border-color] duration-[180ms] ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 hover:border-brand',
+                            hero && seite === i + 1 ? 'border-brand' : 'border-white/16'
                         )}
-                    </Box>
+                    >
+                        {/* eslint-disable-next-line @next/next/no-img-element -- plain img as before */}
+                        <img src={m.thumb} alt="" loading="lazy" className="block h-full w-full object-cover" />
+                        {m.type === 'video' && (
+                            <div className="absolute inset-0 flex items-center justify-center bg-black/24 text-lg text-white">
+                                ▶
+                            </div>
+                        )}
+                    </button>
                 ))}
-            </HStack>
+            </div>
             )}
 
             {/* Die Lightbox muss aus der Karte heraus. Die Karte traegt ein
@@ -284,37 +198,20 @@ export default function Gallery({
                 Filtern, und innerhalb eines transformierten Vorfahren bezieht
                 sich `position: fixed` auf diesen Vorfahren statt auf das
                 Fenster. Ohne Portal landet das Bild irgendwo weit unten. */}
-            <Portal>
+            <BodyPortal>
             <AnimatePresence>
                 {aktuell && (
-                    <MotionBox
-                        position="fixed"
-                        top={0}
-                        right={0}
-                        bottom={0}
-                        left={0}
-                        width="100vw"
-                        height="100vh"
-                        zIndex={2000}
-                        bg="blackAlpha.800"
-                        backdropFilter="blur(6px)"
-                        display="flex"
-                        alignItems="center"
-                        justifyContent="center"
-                        p={{ base: 3, md: 10 }}
+                    <motion.div
+                        className="fixed inset-0 z-[2000] flex h-screen w-screen items-center justify-center bg-black/80 p-3 backdrop-blur-[6px] md:p-10"
                         onClick={() => setOpen(null)}
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
                         transition={{ duration: 0.18 }}
                     >
-                        <MotionBox
+                        <motion.div
                             onClick={(e: React.MouseEvent) => e.stopPropagation()}
-                            maxWidth="min(1400px, 100%)"
-                            maxHeight="100%"
-                            display="flex"
-                            flexDirection="column"
-                            alignItems="center"
+                            className="flex max-h-full max-w-[min(1400px,100%)] flex-col items-center"
                             initial={{ scale: 0.96, y: 8 }}
                             animate={{ scale: 1, y: 0 }}
                             exit={{ scale: 0.98, y: 4 }}
@@ -344,72 +241,49 @@ export default function Gallery({
                                     maxHeight="calc(100dvh - 170px)"
                                 />
                             ) : (
-                                <Box
-                                    as="img"
+                                // eslint-disable-next-line @next/next/no-img-element -- plain img as before
+                                <img
                                     key={aktuell.src}
                                     src={aktuell.src}
                                     alt={`${title}`}
                                     draggable={false}
-                                    userSelect="none"
-                                    maxHeight="calc(100dvh - 170px)"
-                                    maxWidth="100%"
-                                    objectFit="contain"
-                                    borderRadius="lg"
+                                    className="max-h-[calc(100dvh-170px)] max-w-full rounded-lg object-contain select-none"
                                 />
                             )}
 
-                        </MotionBox>
+                        </motion.div>
 
                         {/* Die Zeile sitzt fest am unteren Rand des Fensters
                             und nicht unter dem Bild. Sonst wandert sie mit
                             jeder Bildhoehe, und man zielt bei jedem Wechsel
                             woanders hin. */}
-                        <HStack
-                            position="absolute"
-                            bottom="22px"
-                            left="50%"
-                            transform="translateX(-50%)"
-                            spacing={4}
-                            color="whiteAlpha.900"
+                        <div
+                            className="absolute bottom-[22px] left-1/2 flex -translate-x-1/2 flex-row items-center gap-4 text-white/92"
                             onClick={e => e.stopPropagation()}
                         >
-                                <IconButton
-                                    aria-label="Vorheriges"
-                                    icon={<span>←</span>}
-                                    onClick={() => zeigen(-1)}
-                                    variant="ghost"
-                                    color="white"
-                                    _hover={{ bg: 'whiteAlpha.200' }}
-                                />
-                                <Box fontSize="sm" minWidth="70px" textAlign="center">
+                                <Button variant="ghost" aria-label="Vorheriges" onClick={() => zeigen(-1)} className={lightboxBtn}>
+                                    <span>←</span>
+                                </Button>
+                                <div className="min-w-[70px] text-center text-sm">
                                     {(open ?? 0) + 1} / {anzahl}
-                                </Box>
-                                <IconButton
-                                    aria-label="Naechstes"
-                                    icon={<span>→</span>}
-                                    onClick={() => zeigen(1)}
-                                    variant="ghost"
-                                    color="white"
-                                    _hover={{ bg: 'whiteAlpha.200' }}
-                                />
-                        </HStack>
+                                </div>
+                                <Button variant="ghost" aria-label="Naechstes" onClick={() => zeigen(1)} className={lightboxBtn}>
+                                    <span>→</span>
+                                </Button>
+                        </div>
 
-                        <IconButton
-                            aria-label="Schliessen"
-                            icon={<span>✕</span>}
-                            onClick={() => setOpen(null)}
-                            position="absolute"
-                            top={4}
-                            right={4}
+                        <Button
                             variant="ghost"
-                            color="white"
-                            fontSize="xl"
-                            _hover={{ bg: 'whiteAlpha.200' }}
-                        />
-                    </MotionBox>
+                            aria-label="Schliessen"
+                            onClick={() => setOpen(null)}
+                            className={cn(lightboxBtn, 'absolute top-4 right-4 text-xl')}
+                        >
+                            <span>✕</span>
+                        </Button>
+                    </motion.div>
                 )}
             </AnimatePresence>
-            </Portal>
+            </BodyPortal>
         </>
     );
 }

@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { HStack, Tag, TagLabel, TagLeftIcon, Box, SimpleGrid, Wrap, WrapItem, Text } from '@chakra-ui/react';
+import { Tag, TagLabel, TagLeftIcon } from '@/components/tag';
 import { FaMicrochip, FaGears, FaRaspberryPi, FaWifi, FaEye, FaAws, FaJava, FaBolt, FaLaptopCode, FaBook, FaWrench } from 'react-icons/fa6';
 import { FaTools, FaVrCardboard, FaRobot } from "react-icons/fa";
 import { SiTailwindcss, SiCplusplus, SiPython, SiRos, SiLinux, SiGnubash, SiDocker, SiOpencv, SiC, SiJavascript, SiTypescript, SiHtml5, SiCss, SiSass, SiNextdotjs, SiReact, SiMysql, SiArduino, SiEasyeda, SiAutodesk, SiGit, SiJenkins, SiWireshark, SiKalilinux, SiUnity, SiThreedotjs } from 'react-icons/si';
@@ -69,70 +69,46 @@ export default function Skillset() {
         : skillsData.filter(skill => skill.category === selectedCategory);
 
     return (
-        <Box
-            p={5}
-           
-            minH="90vh"
-            display="flex"
-            flexDirection="column"
-            alignItems="center"
-            position="relative"
-            overflow="hidden"
-            mt={20}
-        >
-
-
-            <Box textAlign="left" maxWidth={{ base: "800px", xl: "1200px" }} width="100%" mx="auto">
+        <div className="relative mt-20 flex min-h-[90vh] flex-col items-center overflow-hidden p-5">
+            <div className="mx-auto w-full max-w-[800px] text-left xl:max-w-[1200px]">
                 <SectionHeading>Skillset</SectionHeading>
-            </Box>
+            </div>
 
-            <Box mt={4} maxWidth={{ base: "800px", xl: "1200px" }} width="100%" mx="auto">
-                <Text fontSize="lg">A list of my technical skills.</Text>
-            </Box>
+            <div className="mx-auto mt-4 w-full max-w-[800px] xl:max-w-[1200px]">
+                <p className="text-lg">A list of my technical skills.</p>
+            </div>
 
-            <Wrap spacing={4} mt={4} justify="center" maxWidth={{ base: "800px", xl: "1200px" }} width="100%" mx="auto">
-                {[
-                    { label: "All", icon: FaBolt, category: "All" },
-                    { label: "Programming", icon: FaLaptopCode, category: "Programming" },
-                    { label: "Electronics", icon: FaMicrochip, category: "Electronics" },
-                    { label: "Design", icon: FaWrench, category: "Design" },
-                    { label: "Libraries & Services", icon: FaBook, category: "Libraries & Services" },
-                    { label: "Tools", icon: FaTools, category: "Tools" } // Specify the size here
-                ].map((item) => (
-                    <WrapItem key={item.category}>
-                        <Tag
-                            size="lg"
-                            color="#718096"
-                            bg="gray.800"
-                            borderRadius="full"
-                            cursor="pointer"
-                            onClick={() => handleFilterChange(item.category)}
-                            padding="0.5rem 1rem"
-                            boxShadow={selectedCategory === item.category ? '0 0 0 3px rgba(66, 153, 225, 0.6)' : 'none'}
-                            display="flex"
-                            alignItems="center"
-                        >
-                            <TagLeftIcon boxSize="12px" as={item.icon} />
-                            <TagLabel>{item.label}</TagLabel>
-                        </Tag>
-                    </WrapItem>
-                ))}
-            </Wrap>
+            <div className="mx-auto mt-4 w-full max-w-[800px] xl:max-w-[1200px]">
+                <ul className="flex list-none flex-wrap justify-center gap-4 p-0">
+                    {[
+                        { label: "All", icon: FaBolt, category: "All" },
+                        { label: "Programming", icon: FaLaptopCode, category: "Programming" },
+                        { label: "Electronics", icon: FaMicrochip, category: "Electronics" },
+                        { label: "Design", icon: FaWrench, category: "Design" },
+                        { label: "Libraries & Services", icon: FaBook, category: "Libraries & Services" },
+                        { label: "Tools", icon: FaTools, category: "Tools" }
+                    ].map((item) => (
+                        <li key={item.category} className="flex items-start">
+                            <Tag
+                                size="lg"
+                                onClick={() => handleFilterChange(item.category)}
+                                className="flex cursor-pointer items-center rounded-full bg-gray-800 px-4 py-2 text-[#718096]"
+                                style={{ boxShadow: selectedCategory === item.category ? '0 0 0 3px rgba(66, 153, 225, 0.6)' : 'none' }}
+                            >
+                                <TagLeftIcon className="size-3" as={item.icon} />
+                                <TagLabel>{item.label}</TagLabel>
+                            </Tag>
+                        </li>
+                    ))}
+                </ul>
+            </div>
 
-            <SimpleGrid
-                columns={{ base: 1, md: 2, xl: 3 }}
-                spacing={4}
-                mt={8}
-                mx="auto"
-                maxWidth={{ base: 600, xl: 1000 }}
-                width={'100%'}
-                justifyContent="center"
-            >
+            <div className="mx-auto mt-8 grid w-full max-w-[600px] grid-cols-1 justify-center gap-4 md:grid-cols-2 xl:max-w-[1000px] xl:grid-cols-3">
                 {filteredSkills.map((skill) => (
                     <SkillCard key={skill.id} skill={skill} />
                 ))}
-            </SimpleGrid>
-        </Box>
+            </div>
+        </div>
     );
 }
 
@@ -149,31 +125,16 @@ function SkillCard({ skill }: { skill: Skill }) {
     const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
 
     return (
-        <Box
-            ref={ref}
-            className={`card ${inView ? 'animate' : ''}`}
-            bg="gray.700"
-            p={4}
-            borderRadius="lg"
-            _hover={{
-                transform: 'translateY(-5px)',
-                boxShadow: 'lg',
-            }}
-            transition="transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease-in-out"
-        >
-            <HStack spacing={4} align="start">
-                <Box as={skill.icon} boxSize="40px" />
-                <Box flex="1" overflow="hidden">
-                    <Box fontWeight="bold" mb={1}>
-                        {skill.name}
-                    </Box>
+        <div ref={ref} className={`card lift rounded-lg bg-gray-700 p-4 ${inView ? 'animate' : ''}`}>
+            <div className="flex items-start gap-4">
+                <skill.icon className="size-10" />
+                <div className="flex-1 overflow-hidden">
+                    <div className="mb-1 font-bold">{skill.name}</div>
                     {/* Umbrechen statt abschneiden: auf dem Handy verschwand
                         sonst die Haelfte der Beschreibung hinter "..." */}
-                    <Box fontSize="sm" color="gray.400">
-                        {skill.description}
-                    </Box>
-                </Box>
-            </HStack>
-        </Box>
+                    <div className="text-sm text-gray-400">{skill.description}</div>
+                </div>
+            </div>
+        </div>
     );
 }

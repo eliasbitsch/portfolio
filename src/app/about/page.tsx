@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { HStack, VStack, Tag, Box, SimpleGrid, Wrap, Text, Image, Flex } from '@chakra-ui/react';
+import { Tag } from '@/components/tag';
 import { useInView } from 'react-intersection-observer';
 import { FaReact, FaBriefcase, FaGraduationCap, FaCertificate, FaAtom, FaHandsHelping, FaLinkedin } from 'react-icons/fa'; // Importing the React icon
 import { SiDassaultsystemes, SiNasa } from 'react-icons/si';
@@ -222,13 +222,12 @@ const LogoImage: React.FC<{ src: string; alt: string }> = ({ src, alt }) => {
     w *= faktor;
     h *= faktor;
     return (
-        <Image
+        // eslint-disable-next-line @next/next/no-img-element -- plain img as before (Chakra Image)
+        <img
             src={src}
             alt={alt}
-            width={`${Math.round(w)}px`}
-            height={`${Math.round(h)}px`}
-            objectFit="contain"
-            display="block"
+            className="block object-contain"
+            style={{ width: `${Math.round(w)}px`, height: `${Math.round(h)}px` }}
         />
     );
 };
@@ -245,69 +244,30 @@ const Skill: React.FC<SkillProps> = ({ skill }) => {
             ref={ref}
         >
 
-            <Box
-                className={`card ${inView ? 'animate' : ''}`}
-                bg="gray.800"
-                p={5}
-                borderRadius="lg"
-                boxShadow="lg"
-                position="relative"
-                zIndex={1}
-                _hover={{
-                    transform: 'translateY(-5px)',
-                    boxShadow: 'lg',
-                }}
-                width="100%"
-                transition="transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease-in-out"
-            >
-                <VStack align="stretch" mb={3}>
+            <div className={`card lift relative z-[1] w-full rounded-lg bg-gray-800 p-5 shadow-lg ${inView ? 'animate' : ''}`}>
+                <div className="mb-3 flex flex-col items-stretch gap-2">
                     {/* Darf umbrechen: auf dem Handy passen Logo, langer
                         Firmenname und Datum nicht in eine Zeile, dann rutscht
                         das Datum darunter statt aus der Karte zu ragen. */}
-                    <Flex wrap="wrap" columnGap={4} rowGap={1} justify="space-between" align="center">
-                        <HStack spacing={3} align="center" minW={0}>
+                    <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
+                        <div className="flex min-w-0 flex-row items-center gap-3">
                             {(skill.logo || skill.logoIcon) && (
-                                <Box
-                                    bg="white"
-                                    borderRadius="md"
-                                    flexShrink={0}
-                                    display="flex"
-                                    alignItems="center"
-                                    justifyContent="center"
-                                    width="112px"
-                                    height="52px"
-                                >
+                                <div className="flex h-[52px] w-[112px] shrink-0 items-center justify-center rounded-md bg-white">
                                     {skill.logo ? (
                                         <LogoImage src={skill.logo} alt={`${skill.name} logo`} />
                                     ) : (
-                                        skill.logoIcon && (
-                                            <Box as={skill.logoIcon} size="34px" color="gray.800" />
-                                        )
+                                        skill.logoIcon && <skill.logoIcon size="34px" className="text-gray-800" />
                                     )}
-                                </Box>
+                                </div>
                             )}
-                            <Box
-                                fontSize={{ base: 'lg', sm: 'xl', md: '2xl' }}
-                                fontWeight="700"
-                                letterSpacing="-0.01em"
-                                color="white"
-                                lineHeight="short"
-                                minW={0}
-                                overflowWrap="anywhere"
-                            >
+                            <div className="min-w-0 text-lg leading-[1.375] font-bold tracking-[-0.01em] [overflow-wrap:anywhere] text-white sm:text-xl md:text-2xl">
                                 {skill.name}
-                            </Box>
-                        </HStack>
-                        <Box color="gray.500" fontSize="sm" fontWeight="500" whiteSpace="nowrap">
-                            {skill.date}
-                        </Box>
-                    </Flex>
-                    <Box fontSize={{ base: 'sm', md: 'md' }} fontWeight="500" color="#93A5FA" mt={1}>
-                        {skill.description}
-                    </Box>
-                    <Box fontSize={{ base: 'sm', md: 'md' }} fontWeight="400" color="gray.300" lineHeight="1.65" mt={1}>
-                        {skill.text}
-                    </Box>
+                            </div>
+                        </div>
+                        <div className="text-sm font-medium whitespace-nowrap text-gray-500">{skill.date}</div>
+                    </div>
+                    <div className="mt-1 text-sm font-medium text-[#93A5FA] md:text-base">{skill.description}</div>
+                    <div className="mt-1 text-sm leading-[1.65] font-normal text-gray-300 md:text-base">{skill.text}</div>
                     {/* Ein Foto sagt bei so einem Eintrag mehr als die Zeile
                         darueber. Feste Hoehe, damit die Karte beim Laden
                         nicht springt. */}
@@ -316,54 +276,36 @@ const Skill: React.FC<SkillProps> = ({ skill }) => {
                         und ein Link im Link ist ungueltiges HTML. Ein Klick
                         auf das Abzeichen oeffnet denselben Beitrag. */}
                     {skill.linkText && (
-                        <HStack
-                            mt={3}
-                            spacing={2}
-                            alignSelf="flex-start"
-                            px={3}
-                            py={1.5}
-                            borderRadius="full"
-                            borderWidth="1px"
-                            borderColor="gray.500"
-                            color="gray.200"
-                            fontSize="sm"
-                            fontWeight="medium"
-                            transition="background-color 0.2s ease, color 0.2s ease"
-                            _hover={{ bg: 'gray.600', color: 'white' }}
-                        >
+                        <div className="mt-3 flex flex-row items-center gap-2 self-start rounded-full border border-gray-500 px-3 py-1.5 text-sm font-medium text-gray-200 transition-[background-color,color] duration-200 ease-in-out hover:bg-gray-600 hover:text-white">
                             {skill.url?.includes('linkedin.com')
-                                ? <Box as={FaLinkedin} boxSize="1em" color="#0A66C2" />
-                                : <Box as={FaCertificate} boxSize="1em" color="gray.300" />}
-                            <Box>{skill.linkText}</Box>
-                        </HStack>
+                                ? <FaLinkedin className="size-[1em] text-[#0A66C2]" />
+                                : <FaCertificate className="size-[1em] text-gray-300" />}
+                            <div>{skill.linkText}</div>
+                        </div>
                     )}
                     {skill.photo && (
-                        <Image
+                        // eslint-disable-next-line @next/next/no-img-element -- plain img as before (Chakra Image)
+                        <img
                             src={skill.photo}
                             alt={skill.name}
-                            mt={3}
-                            width="100%"
-                            height={{ base: '200px', md: '280px' }}
-                            objectFit="cover"
-                            objectPosition={skill.photoPosition ?? 'center 35%'}
-                            borderRadius="md"
+                            className="mt-3 h-[200px] w-full rounded-md object-cover md:h-[280px]"
+                            style={{ objectPosition: skill.photoPosition ?? 'center 35%' }}
                         />
                     )}
-                </VStack>
-                <Wrap spacing={2} mt={3}>
-                    {skill.tags.map(tag => (
-                        <Tag
-                            key={tag}
-                            colorScheme="gray"
-                            variant="outline"
-                            borderRadius="full"
-                            fontSize="sm"
-                        >
-                            {tag}
-                        </Tag>
-                    ))}
-                </Wrap>
-            </Box>
+                </div>
+                <div className="mt-3">
+                    <ul className="flex list-none flex-wrap gap-2 p-0">
+                        {skill.tags.map(tag => (
+                            <Tag
+                                key={tag}
+                                className="rounded-full bg-transparent text-sm text-[rgba(226,232,240,0.8)] shadow-[inset_0_0_0_1px_rgba(226,232,240,0.8)]"
+                            >
+                                {tag}
+                            </Tag>
+                        ))}
+                    </ul>
+                </div>
+            </div>
         </a>
     );
 };
@@ -383,20 +325,8 @@ export default function About() {
     ];
 
     return (
-        <Box
-            p={5}
-           
-            minH="90vh"
-            display="flex"
-            flexDirection="column"
-            alignItems="center"
-            position="relative"
-            overflow="hidden"
-            mt={20}
-        >
-
-
-            <Box textAlign="left" maxWidth={{ base: "800px", xl: "1200px" }} width="100%" mx="auto">
+        <div className="relative mt-20 flex min-h-[90vh] flex-col items-center overflow-hidden p-5">
+            <div className="mx-auto w-full max-w-[800px] text-left xl:max-w-[1200px]">
                 <SectionHeading>About</SectionHeading>
 
                 {/* Das Portraet steht hier und nicht im Hero. Es ist kein
@@ -404,46 +334,27 @@ export default function About() {
                     der Frage, wer das eigentlich ist. Der Ausschnitt ist
                     bewusst weiter als ein Avatar, damit Kittel und Logo
                     sichtbar bleiben. */}
-                <Flex
-                    mt={8}
-                    gap={{ base: 5, md: 8 }}
-                    align="center"
-                    direction={{ base: 'column', md: 'row' }}
-                    textAlign={{ base: 'center', md: 'left' }}
-                >
-                    <Image
+                <div className="mt-8 flex flex-col items-center gap-5 text-center md:flex-row md:gap-8 md:text-left">
+                    {/* eslint-disable-next-line @next/next/no-img-element -- plain img as before (Chakra Image) */}
+                    <img
                         src="/images/profile-about.jpg"
                         alt="Elias Bitsch at the AIT Center for Technology Experience"
                         width={640}
                         height={640}
-                        boxSize={{ base: '180px', md: '220px' }}
-                        borderRadius="full"
-                        objectFit="cover"
-                        flexShrink={0}
-                        border="3px solid"
-                        borderColor="#3C5AF0"
-                        boxShadow="0 10px 30px rgba(0,0,0,0.45)"
+                        className="size-[180px] shrink-0 rounded-full border-[3px] border-solid border-brand object-cover shadow-[0_10px_30px_rgba(0,0,0,0.45)] md:size-[220px]"
                     />
-                    <Box fontSize={{ base: 'md', md: 'lg' }} color="gray.300" lineHeight="1.7">
+                    <div className="text-base leading-[1.7] text-gray-300 md:text-lg">
                         Technical assistant at the AIT Center for Technology Experience and
                         Robotics Engineering master&apos;s student at UAS Technikum Wien. Most of
                         my work happens between a lab bench and a robot cell: building the thing,
                         then putting it in front of the people who are supposed to use it. In 2026
                         I presented MetaMove at IEEE ISMAR in Bari and volunteered at IEEE ICRA in
                         Vienna.
-                    </Box>
-                </Flex>
-            </Box>
+                    </div>
+                </div>
+            </div>
 
-            <SimpleGrid
-                columns={1}
-                spacing={4}
-                mt={8}
-                mx="auto"
-                maxWidth={{ base: "800px", xl: "1200px" }}
-                width={'100%'}
-                justifyContent="center"
-            >
+            <div className="mx-auto mt-8 grid w-full max-w-[800px] grid-cols-1 justify-center gap-4 xl:max-w-[1200px]">
                 {uniqueCategories.map((category) => {
                     const categorySkills = skillsData.filter(skill => skill.category === category);
 
@@ -456,36 +367,21 @@ export default function About() {
 
                     return (
                         <React.Fragment key={category}>
-                            <HStack spacing={2} alignItems="center" mt={8} mb={4}>
-                                <Text
-                                    fontSize="2xl"
-                                    fontWeight="bold"
-                                    color="white"
-                                    position="relative"
-                                    _after={{
-                                        content: '""',
-                                        position: 'absolute',
-                                        left: 0,
-                                        bottom: -2,
-                                        height: '2px',
-                                        width: '100%',
-                                        backgroundColor: 'white',
-                                    }}
-                                >
+                            <div className="mt-8 mb-4 flex flex-row items-center gap-2">
+                                <p className="relative text-2xl font-bold text-white after:absolute after:-bottom-2 after:left-0 after:h-0.5 after:w-full after:bg-white after:content-['']">
                                     {category}
-                                </Text>
-                                <Box>
+                                </p>
+                                <div>
                                     {icon}
-                                </Box>
-                            </HStack>
+                                </div>
+                            </div>
                             {categorySkills.map(skill => (
                                 <Skill key={skill.id} skill={skill} />
                             ))}
                         </React.Fragment>
                     );
                 })}
-            </SimpleGrid>
-
-        </Box>
+            </div>
+        </div>
     );
 }

@@ -1,7 +1,11 @@
 'use client';
 
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { Box, HStack, IconButton } from '@chakra-ui/react';
+import { Button } from '@/components/ui/button';
+import { cn } from '@/lib/utils';
+
+// Former Chakra IconButton, size sm, variant ghost, white on dark video.
+const ctrl = 'size-8 min-w-8 rounded-md p-0 text-sm font-semibold text-white hover:bg-white/16 hover:text-white dark:hover:bg-white/16';
 
 /*
   Kleiner Videospieler fuer die Lightbox.
@@ -119,11 +123,12 @@ export default function VideoPlayer({
         gehalten.current = false;
     };
 
+    const fortschritt = dauer ? (zeit / dauer) * 100 : 0;
+
     return (
-        <Box position="relative" maxWidth="100%" onClick={e => e.stopPropagation()}>
-            <Box
-                as="video"
-                ref={v as never}
+        <div className="relative max-w-full" onClick={e => e.stopPropagation()}>
+            <video
+                ref={v}
                 src={src}
                 poster={poster}
                 loop
@@ -144,114 +149,46 @@ export default function VideoPlayer({
                         gehalten.current = false;
                     }
                 }}
-                maxHeight={maxHeight}
-                maxWidth="100%"
-                borderRadius="lg"
-                display="block"
-                cursor="pointer"
-                sx={{ touchAction: 'manipulation' }}
+                className="block max-w-full cursor-pointer touch-manipulation rounded-lg"
+                style={{ maxHeight }}
             />
 
             {schnell && (
-                <Box
-                    position="absolute"
-                    top="12px"
-                    left="50%"
-                    transform="translateX(-50%)"
-                    px={3}
-                    py={1}
-                    borderRadius="full"
-                    bg="blackAlpha.700"
-                    color="white"
-                    fontSize="sm"
-                    fontWeight="bold"
-                    pointerEvents="none"
-                >
+                <div className="pointer-events-none absolute top-3 left-1/2 -translate-x-1/2 rounded-full bg-black/64 px-3 py-1 text-sm font-bold text-white">
                     2x
-                </Box>
+                </div>
             )}
 
             {/* Grosse Schaltflaeche, wenn das Video steht. Sonst weiss
                 niemand, ob es kaputt ist oder nur pausiert. */}
             {!laeuft && (
-                <Box
-                    position="absolute"
-                    top="50%"
-                    left="50%"
-                    transform="translate(-50%, -50%)"
-                    width="64px"
-                    height="64px"
-                    borderRadius="full"
-                    bg="blackAlpha.700"
-                    color="white"
-                    display="flex"
-                    alignItems="center"
-                    justifyContent="center"
-                    fontSize="26px"
-                    cursor="pointer"
+                <div
+                    className="absolute top-1/2 left-1/2 flex size-16 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-black/64 text-[26px] text-white"
                     onClick={umschalten}
                 >
                     ▶
-                </Box>
+                </div>
             )}
 
-            <HStack
-                position="absolute"
-                bottom={0}
-                left={0}
-                right={0}
-                px={3}
-                py={2}
-                spacing={3}
-                borderBottomRadius="lg"
-                bgGradient="linear(to-t, blackAlpha.800, transparent)"
-                align="center"
-            >
-                <IconButton
-                    aria-label={laeuft ? 'Pause' : 'Abspielen'}
-                    icon={<span>{laeuft ? '❚❚' : '▶'}</span>}
-                    onClick={umschalten}
-                    size="sm"
-                    variant="ghost"
-                    color="white"
-                    _hover={{ bg: 'whiteAlpha.300' }}
-                />
-                <IconButton
-                    aria-label="Zehn Sekunden zurueck"
-                    icon={<span>-10</span>}
-                    onClick={() => springen(-10)}
-                    size="sm"
-                    variant="ghost"
-                    color="white"
-                    fontSize="xs"
-                    _hover={{ bg: 'whiteAlpha.300' }}
-                />
-                <IconButton
-                    aria-label="Zehn Sekunden vor"
-                    icon={<span>+10</span>}
-                    onClick={() => springen(10)}
-                    size="sm"
-                    variant="ghost"
-                    color="white"
-                    fontSize="xs"
-                    _hover={{ bg: 'whiteAlpha.300' }}
-                />
+            <div className="absolute right-0 bottom-0 left-0 flex flex-row items-center gap-3 rounded-b-lg bg-linear-to-t from-black/80 to-transparent px-3 py-2">
+                <Button variant="ghost" aria-label={laeuft ? 'Pause' : 'Abspielen'} onClick={umschalten} className={ctrl}>
+                    <span>{laeuft ? '❚❚' : '▶'}</span>
+                </Button>
+                <Button variant="ghost" aria-label="Zehn Sekunden zurueck" onClick={() => springen(-10)} className={cn(ctrl, 'text-xs')}>
+                    <span>-10</span>
+                </Button>
+                <Button variant="ghost" aria-label="Zehn Sekunden vor" onClick={() => springen(10)} className={cn(ctrl, 'text-xs')}>
+                    <span>+10</span>
+                </Button>
                 {ton && (
-                    <IconButton
-                        aria-label={stumm ? 'Sound on' : 'Sound off'}
-                        icon={<span>{stumm ? '🔇' : '🔊'}</span>}
-                        onClick={tonUmschalten}
-                        size="sm"
-                        variant="ghost"
-                        color="white"
-                        _hover={{ bg: 'whiteAlpha.300' }}
-                    />
+                    <Button variant="ghost" aria-label={stumm ? 'Sound on' : 'Sound off'} onClick={tonUmschalten} className={ctrl}>
+                        <span>{stumm ? '🔇' : '🔊'}</span>
+                    </Button>
                 )}
-                <Box fontSize="xs" color="white" minWidth="72px" sx={{ fontVariantNumeric: 'tabular-nums' }}>
+                <div className="min-w-[72px] text-xs text-white tabular-nums">
                     {Z(zeit)} / {Z(dauer)}
-                </Box>
-                <Box
-                    as="input"
+                </div>
+                <input
                     type="range"
                     min={0}
                     max={dauer || 0}
@@ -262,32 +199,10 @@ export default function VideoPlayer({
                         if (el) el.currentTime = Number(e.target.value);
                         setZeit(Number(e.target.value));
                     }}
-                    flex="1"
-                    height="4px"
-                    cursor="pointer"
-                    sx={{
-                        appearance: 'none',
-                        background: `linear-gradient(to right, #3C5AF0 ${
-                            dauer ? (zeit / dauer) * 100 : 0
-                        }%, rgba(255,255,255,0.35) 0%)`,
-                        borderRadius: 'full',
-                        '&::-webkit-slider-thumb': {
-                            appearance: 'none',
-                            width: '13px',
-                            height: '13px',
-                            borderRadius: '50%',
-                            background: '#fff',
-                        },
-                        '&::-moz-range-thumb': {
-                            width: '13px',
-                            height: '13px',
-                            border: 'none',
-                            borderRadius: '50%',
-                            background: '#fff',
-                        },
-                    }}
+                    className="h-1 flex-1 cursor-pointer appearance-none rounded-full [&::-moz-range-thumb]:size-[13px] [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-none [&::-moz-range-thumb]:bg-white [&::-webkit-slider-thumb]:size-[13px] [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-white"
+                    style={{ background: `linear-gradient(to right, #3C5AF0 ${fortschritt}%, rgba(255,255,255,0.35) 0%)` }}
                 />
-            </HStack>
-        </Box>
+            </div>
+        </div>
     );
 }

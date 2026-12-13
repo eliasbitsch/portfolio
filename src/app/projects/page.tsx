@@ -3,7 +3,8 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import type { IconType } from 'react-icons';
-import { Box, SimpleGrid, Tag, TagLabel, TagLeftIcon, Wrap, WrapItem, Image, Text, Link } from '@chakra-ui/react';
+import { Tag, TagLabel, TagLeftIcon } from '@/components/tag';
+import { cn } from '@/lib/utils';
 import {
   FaBolt, FaLaptopCode, FaMicrochip, FaPalette, FaBook, FaWrench, FaEye,
   FaGithub, FaFacebook, FaFlickr, FaLinkedin, FaYoutube, FaFilePdf, FaExternalLinkAlt,
@@ -47,8 +48,6 @@ function iconForLink(href: string) {
   if (u.endsWith('.pdf')) return FaFilePdf;
   return FaExternalLinkAlt;
 }
-
-const MotionBox = motion(Box);
 
 const projectsData: Project[] = [
   {
@@ -279,112 +278,66 @@ export default function Projects() {
     );
 
   return (
-    <Box p={5}
-     
-      minH="90vh"
-      display="flex"
-      flexDirection="column"
-      alignItems="center"
-      position="relative"
-      overflow="hidden"
-      mt={20}
-    >
-
-
-
-      <Box textAlign="left" maxWidth={{ base: "800px", xl: "1200px" }} width="100%" mx="auto">
+    <div className="relative mt-20 flex min-h-[90vh] flex-col items-center overflow-hidden p-5">
+      <div className="mx-auto w-full max-w-[800px] text-left xl:max-w-[1200px]">
         <SectionHeading>Projects</SectionHeading>
-      </Box>
+      </div>
 
-      <Box mt={4} maxWidth={{ base: "800px", xl: "1200px" }} width="100%" mx="auto">
-        <Text fontSize="lg">A selection of projects I have worked on throughout my engineering journey</Text>
-      </Box>
+      <div className="mx-auto mt-4 w-full max-w-[800px] xl:max-w-[1200px]">
+        <p className="text-lg">A selection of projects I have worked on throughout my engineering journey</p>
+      </div>
 
       {/* Auf schmalen Schirmen eine Zeile zum Wischen statt fuenf
           umgebrochene Zeilen. Sieben Filter brauchen auf einem iPhone SE
           sonst mehr Platz als das erste Projekt. */}
-      <Wrap
-        spacing={4}
-        mt={4}
-        justify={{ base: 'flex-start', md: 'center' }}
-        maxWidth={{ base: '800px', xl: '1200px' }}
-        width="100%"
-        mx="auto"
-        overflowX={{ base: 'auto', md: 'visible' }}
+      <div
         // Ein Bildlaufbereich schneidet an seiner Kante ab, und der aktive
         // Filter hat einen Ring, der ueber seinen Kasten hinausragt. Ohne
         // etwas Luft ringsum wird dieser Ring links und oben abgeschnitten.
-        px={{ base: 1, md: 0 }}
-        pt={{ base: 1, md: 0 }}
-        pb={{ base: 3, md: 0 }}
-        sx={{
-          scrollbarWidth: 'none',
-          '&::-webkit-scrollbar': { display: 'none' },
-          '& > ul': { flexWrap: { base: 'nowrap', md: 'wrap' } },
-          // Ohne das schrumpfen die Chips, statt aus dem Bild zu laufen,
-          // und die Beschriftung wird zu "X..." gekuerzt.
-          '& > ul > li': { flexShrink: 0 },
-        }}
+        className="mx-auto mt-4 w-full max-w-[800px] overflow-x-auto px-1 pt-1 pb-3 [scrollbar-width:none] md:overflow-x-visible md:px-0 md:pt-0 md:pb-0 xl:max-w-[1200px] [&::-webkit-scrollbar]:hidden"
       >
-        {[
-          { label: "All", icon: FaBolt, category: "All" },
-          { label: "Learning", icon: FaBook, category: "Learning" },
-          { label: "XR & HRI", icon: FaVrCardboard, category: "XR & HRI" },
-          { label: "Robotics", icon: FaRobot, category: "Robotics" },
-          { label: "Computer Vision", icon: FaEye, category: "Computer Vision" },
-          { label: "Electronics", icon: FaMicrochip, category: "Electronics" },
-          { label: "Web & Software", icon: FaLaptopCode, category: "Web & Software" },
-        ].map((item) => (
-          <WrapItem key={item.category}>
-            <Tag
-              size="lg"
-              color="#718096"
-              bg="gray.800"
-              borderRadius="full"
-              cursor="pointer"
-              onClick={() => handleFilterChange(item.category)}
-              padding="0.5rem 1rem" // Adjust this padding to make space for the border
-              transition="border 0.1s ease-in-out, box-shadow 0.1s ease-in-out"
-              boxShadow={selectedCategory === item.category ? ' 0 0 0 3px rgba(66, 153, 225, 0.6)' : 'none'}
-              display="flex"
-              alignItems="center"
-            >
-              <TagLeftIcon boxSize="12px" as={item.icon} />
-              <TagLabel>{item.label}</TagLabel>
-            </Tag>
-          </WrapItem>
-        ))}
-      </Wrap>
+        {/* Ohne shrink-0 schrumpfen die Chips, statt aus dem Bild zu laufen,
+            und die Beschriftung wird zu "X..." gekuerzt. */}
+        <ul className="flex list-none flex-nowrap justify-start gap-4 p-0 md:flex-wrap md:justify-center">
+          {[
+            { label: "All", icon: FaBolt, category: "All" },
+            { label: "Learning", icon: FaBook, category: "Learning" },
+            { label: "XR & HRI", icon: FaVrCardboard, category: "XR & HRI" },
+            { label: "Robotics", icon: FaRobot, category: "Robotics" },
+            { label: "Computer Vision", icon: FaEye, category: "Computer Vision" },
+            { label: "Electronics", icon: FaMicrochip, category: "Electronics" },
+            { label: "Web & Software", icon: FaLaptopCode, category: "Web & Software" },
+          ].map((item) => (
+            <li key={item.category} className="flex shrink-0 items-start">
+              <Tag
+                size="lg"
+                onClick={() => handleFilterChange(item.category)}
+                className="flex cursor-pointer items-center rounded-full bg-gray-800 px-4 py-2 text-[#718096] transition-[border,box-shadow] duration-100 ease-in-out"
+                style={{ boxShadow: selectedCategory === item.category ? ' 0 0 0 3px rgba(66, 153, 225, 0.6)' : 'none' }}
+              >
+                <TagLeftIcon className="size-3" as={item.icon} />
+                <TagLabel>{item.label}</TagLabel>
+              </Tag>
+            </li>
+          ))}
+        </ul>
+      </div>
 
-      <Box
-        mt={6}
-        mx="auto"
-        maxWidth={{ base: 900, xl: 1200 }}
-        width="100%"
-        fontSize="sm"
-        color="gray.400"
-      >
+      <div className="mx-auto mt-6 w-full max-w-[900px] text-sm text-gray-400 xl:max-w-[1200px]">
         {selectedCategory === 'All'
           ? `${filteredProjects.length} projects`
           : `${filteredProjects.length} of ${projectsData.length} projects in ${selectedCategory}`}
-      </Box>
+      </div>
 
       {/* Handy: eine Bildschirmseite pro Projekt, waagrecht durch die
           Medien. Desktop bleibt das Raster. Zwei Darstellungen statt einer
           Umschaltung, weil sich die Bedienung grundlegend unterscheidet. */}
       <ProjectReel projects={filteredProjects} galleries={galleries} />
 
-      <SimpleGrid
-        display={{ base: 'none', md: 'grid' }}
-        columns={{ base: 1, md: 2, xl: 3 }}
-        spacing={6}
-        mt={8}
-        mx="auto"
-        maxWidth={{ base: 900, xl: 1200 }}
-        justifyContent="center">
+      <div className="mx-auto mt-8 hidden max-w-[900px] grid-cols-1 justify-center gap-6 md:grid md:grid-cols-2 xl:max-w-[1200px] xl:grid-cols-3">
         <AnimatePresence mode="popLayout">
         {filteredProjects.map((project, index) => (
-          <MotionBox
+          <motion.div
             key={project.title}
             layout
             /* Die Karten kommen mit einer Feder herein statt mit einer
@@ -404,34 +357,19 @@ export default function Projects() {
               opacity: { duration: 0.28, delay: index * 0.05 },
               layout: { type: 'spring', stiffness: 300, damping: 26 },
             }}
-            bg="gray.700"
-            borderRadius="lg"
-            overflow="hidden"
-            display="flex"
-            flexDirection="column"
             /* Kein Zoom mehr auf den Bildern. Der Griff `& img` traf jedes
                Bild in der Karte, auch die im waagrechten Blaetterwerk. Ein
                Bild, das innerhalb eines Bildlaufbereichs waechst, veraendert
                dessen Geometrie: es ruckelt am Rand und blutet in die
                Nachbarseite. Seit die Medienflaeche zum Blaettern da ist,
                braucht sie den Effekt ohnehin nicht mehr. */
-            _hover={{ boxShadow: 'lg' }}>
-            <Box position="relative" overflow="hidden">
+            className="flex flex-col overflow-hidden rounded-lg bg-gray-700 hover:shadow-lg"
+          >
+            <div className="relative overflow-hidden">
               {project.imageCredit && (
-                <Box
-                  position="absolute"
-                  bottom={0}
-                  left={0}
-                  right={0}
-                  px={2}
-                  py={1}
-                  fontSize="10px"
-                  color="whiteAlpha.800"
-                  bg="blackAlpha.600"
-                  zIndex={1}
-                >
+                <div className="absolute right-0 bottom-0 left-0 z-[1] bg-black/48 px-2 py-1 text-[10px] text-white/80">
                   {project.imageCredit}
-                </Box>
+                </div>
               )}
               {/* Die Medienflaeche ist ein Blaetterwerk: seitlich wischen
                   zeigt die weiteren Aufnahmen an Ort und Stelle, ein Tippen
@@ -451,66 +389,62 @@ export default function Projects() {
                        in der Schleife, ohne Bedienelemente. */
                     <LazyVideo src={project.videoUrl} poster={project.imageUrl} />
                   ) : (
-                    <Image
+                    // eslint-disable-next-line @next/next/no-img-element -- plain img as before (Chakra Image)
+                    <img
                       src={project.imageUrl}
                       alt={project.title}
-                      objectFit={project.imageFit ?? 'cover'}
-                      bg={project.imageFit === 'contain' ? 'gray.800' : undefined}
-                      p={project.imageFit === 'contain' ? 3 : 0}
-                      width="100%"
-                      height="100%"
+                      className={cn(
+                        'h-full w-full',
+                        project.imageFit === 'contain' ? 'bg-gray-800 object-contain p-3' : 'object-cover p-0'
+                      )}
                     />
                   )
                 }
               />
-            </Box>
-            <Box p={4}>
-              <Text fontWeight="700" fontSize="xl" letterSpacing="-0.01em" lineHeight="short" mb={2}>{project.title}</Text>
-              <Text fontSize="md" fontWeight="400" color="gray.300" lineHeight="1.65" mb={4}>{project.description}</Text>
-              <Wrap>
-                {project.tags.map(tag => (
-                  <WrapItem key={tag}>
-                    <Tag size="sm" bg="gray.600" borderRadius="full">
-                      {tag}
-                    </Tag>
-                  </WrapItem>
-                ))}
-              </Wrap>
+            </div>
+            <div className="p-4">
+              <p className="mb-2 text-xl leading-[1.375] font-bold tracking-[-0.01em]">{project.title}</p>
+              <p className="mb-4 text-base leading-[1.65] font-normal text-gray-300">{project.description}</p>
+              <div>
+                <ul className="flex list-none flex-wrap gap-2 p-0">
+                  {project.tags.map(tag => (
+                    <li key={tag} className="flex items-start">
+                      <Tag size="sm" className="rounded-full bg-gray-600">
+                        {tag}
+                      </Tag>
+                    </li>
+                  ))}
+                </ul>
+              </div>
 
               {project.links && project.links.length > 0 && (
-                <Wrap mt={4} spacing={2}>
-                  {project.links.map(link => (
-                    <WrapItem key={link.href}>
-                      <Link
-                        href={link.href}
-                        isExternal
-                        display="inline-flex"
-                        alignItems="center"
-                        gap={2}
-                        px={3}
-                        py={1.5}
-                        fontSize="sm"
-                        fontWeight="medium"
-                        borderRadius="full"
-                        borderWidth="1px"
-                        borderColor="gray.500"
-                        color="gray.200"
-                        _hover={{ bg: 'gray.600', color: 'white', textDecoration: 'none' }}
-                        transition="background-color 0.2s ease, color 0.2s ease"
-                      >
-                        <Box as={iconForLink(link.href)} boxSize="0.9em" />
-                        {link.label}
-                      </Link>
-                    </WrapItem>
-                  ))}
-                </Wrap>
+                <div className="mt-4">
+                  <ul className="flex list-none flex-wrap gap-2 p-0">
+                    {project.links.map(link => {
+                      const LinkIcon = iconForLink(link.href);
+                      return (
+                        <li key={link.href} className="flex items-start">
+                          <a
+                            href={link.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-2 rounded-full border border-gray-500 px-3 py-1.5 text-sm font-medium text-gray-200 transition-[background-color,color] duration-200 ease-in-out hover:bg-gray-600 hover:text-white"
+                          >
+                            <LinkIcon className="size-[0.9em]" />
+                            {link.label}
+                          </a>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
               )}
 
-            </Box>
-          </MotionBox>
+            </div>
+          </motion.div>
         ))}
         </AnimatePresence>
-      </SimpleGrid>
-    </Box>
+      </div>
+    </div>
   );
 }

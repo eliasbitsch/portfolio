@@ -1,7 +1,8 @@
 'use client';
 
 import React from 'react';
-import { Box, VStack, HStack, Stack, Tag, Wrap, Link } from '@chakra-ui/react';
+import { Tag } from '@/components/tag';
+import { cn } from '@/lib/utils';
 import { useInView } from 'react-intersection-observer';
 import SectionHeading from './SectionHeading';
 
@@ -106,107 +107,86 @@ const appearances: Publication[] = [
     },
 ];
 
+// Former Chakra Tag colour schemes (subtle variant, dark mode): <scheme>.200
+// text on <scheme>.200 at 16 % opacity.
+const statusClass: Record<string, string> = {
+    orange: 'bg-[rgba(251,211,141,0.16)] text-[#FBD38D]',
+    green: 'bg-[rgba(154,230,180,0.16)] text-[#9AE6B4]',
+    blue: 'bg-[rgba(144,205,244,0.16)] text-[#90CDF4]',
+};
+
+// Chakra Link transition (common properties, 150 ms, ease-out)
+const linkTransition = 'transition-[background-color,border-color,color,fill,stroke,opacity,box-shadow,transform] duration-150 ease-out';
+
 const PublicationCard: React.FC<{ publication: Publication }> = ({ publication }) => {
     const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
 
     const card = (
-        <Box
-            ref={ref}
-            className={`card ${inView ? 'animate' : ''}`}
-            bg="gray.800"
-            p={5}
-            borderRadius="lg"
-            boxShadow="lg"
-            width="100%"
-            _hover={{ transform: 'translateY(-5px)', boxShadow: 'lg' }}
-            transition="transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease-in-out"
-        >
-            <VStack align="stretch" mb={3}>
-                <HStack spacing={3} justify="space-between" align="flex-start">
-                    <Box fontSize={{ base: 'md', md: 'xl' }} fontWeight="700" letterSpacing="-0.01em" lineHeight="short" color="white">
+        <div ref={ref} className={`card lift w-full rounded-lg bg-gray-800 p-5 shadow-lg ${inView ? 'animate' : ''}`}>
+            <div className="mb-3 flex flex-col items-stretch gap-2">
+                <div className="flex flex-row items-start justify-between gap-3">
+                    <div className="text-base leading-[1.375] font-bold tracking-[-0.01em] text-white md:text-xl">
                         {publication.title}
-                    </Box>
-                    <Box color="gray.500" fontSize="sm" fontWeight="500" flexShrink={0}>
-                        {publication.date}
-                    </Box>
-                </HStack>
-                <Box fontSize="sm" fontWeight="400" color="gray.400" mt={1}>
+                    </div>
+                    <div className="shrink-0 text-sm font-medium text-gray-500">{publication.date}</div>
+                </div>
+                <div className="mt-1 text-sm font-normal text-gray-400">
                     {publication.authors.split(/(Elias Bitsch)/).map((teil, i) =>
                         teil === 'Elias Bitsch'
-                            ? <Box as="span" key={i} fontWeight="600" color="gray.200">{teil}</Box>
+                            ? <span key={i} className="font-semibold text-gray-200">{teil}</span>
                             : teil
                     )}
-                </Box>
-                <Stack
-                    direction={{ base: 'column', md: 'row' }}
-                    spacing={{ base: 2, md: 3 }}
-                    mt={2}
-                    align={{ base: 'flex-start', md: 'center' }}
-                >
-                    <Tag
-                        colorScheme={publication.statusColor}
-                        borderRadius="full"
-                        fontSize="xs"
-                        flexShrink={0}
-                    >
+                </div>
+                <div className="mt-2 flex flex-col items-start gap-2 md:flex-row md:items-center md:gap-3">
+                    <Tag className={cn('shrink-0 rounded-full text-xs', statusClass[publication.statusColor])}>
                         {publication.status}
                     </Tag>
-                    <Box fontSize={{ base: 'sm', md: 'md' }} fontWeight="500" color="#93A5FA">
-                        {publication.venue}
-                    </Box>
-                </Stack>
-            </VStack>
-            <Wrap spacing={2} mt={3}>
-                {publication.tags.map(tag => (
-                    <Tag key={tag} colorScheme="gray" variant="outline" borderRadius="full" fontSize="sm">
-                        {tag}
-                    </Tag>
-                ))}
-            </Wrap>
+                    <div className="text-sm font-medium text-[#93A5FA] md:text-base">{publication.venue}</div>
+                </div>
+            </div>
+            <div className="mt-3">
+                <ul className="flex list-none flex-wrap gap-2 p-0">
+                    {publication.tags.map(tag => (
+                        <Tag
+                            key={tag}
+                            className="rounded-full bg-transparent text-sm text-[rgba(226,232,240,0.8)] shadow-[inset_0_0_0_1px_rgba(226,232,240,0.8)]"
+                        >
+                            {tag}
+                        </Tag>
+                    ))}
+                </ul>
+            </div>
             {publication.pdf && (
-                <HStack spacing={3} mt={4}>
-                    <Link
+                <div className="mt-4 flex flex-row items-center gap-3">
+                    <a
                         href={publication.pdf}
-                        isExternal
-                        px={3}
-                        py={1}
-                        borderRadius="full"
-                        bg="#3C5AF0"
-                        color="white"
-                        fontSize="sm"
-                        fontWeight="semibold"
-                        _hover={{ textDecoration: 'none', bg: '#2F48C8' }}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={cn('rounded-full bg-brand px-3 py-1 text-sm font-semibold text-white hover:bg-[#2F48C8]', linkTransition)}
                     >
                         PDF
-                    </Link>
+                    </a>
                     {publication.url && (
-                        <Link
+                        <a
                             href={publication.url}
-                            isExternal
-                            px={3}
-                            py={1}
-                            borderRadius="full"
-                            border="1px solid"
-                            borderColor="gray.500"
-                            color="gray.200"
-                            fontSize="sm"
-                            fontWeight="semibold"
-                            _hover={{ textDecoration: 'none', borderColor: 'gray.300' }}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className={cn('rounded-full border border-solid border-gray-500 px-3 py-1 text-sm font-semibold text-gray-200 hover:border-gray-300', linkTransition)}
                         >
                             {publication.urlLabel ?? 'Link'}
-                        </Link>
+                        </a>
                     )}
-                </HStack>
+                </div>
             )}
-        </Box>
+        </div>
     );
 
     if (publication.pdf) return card;
 
     return publication.url ? (
-        <Link href={publication.url} isExternal _hover={{ textDecoration: 'none' }}>
+        <a href={publication.url} target="_blank" rel="noopener noreferrer">
             {card}
-        </Link>
+        </a>
     ) : (
         card
     );
@@ -214,41 +194,40 @@ const PublicationCard: React.FC<{ publication: Publication }> = ({ publication }
 
 export default function Publications() {
     return (
-        <Box p={5} pt={{ base: 24, md: 28 }} minH="100vh">
-            <Box textAlign="left" maxWidth={{ base: "800px", xl: "1200px" }} width="100%" mx="auto">
+        <div className="min-h-screen p-5 pt-24 md:pt-28">
+            <div className="mx-auto w-full max-w-[800px] text-left xl:max-w-[1200px]">
                 <SectionHeading>Publications &amp; demonstrations</SectionHeading>
-                <Box fontSize="md" color="gray.400" mt={3} mb={8}>
+                <div className="mt-3 mb-8 text-base text-gray-400">
                     ORCID{' '}
-                    <Link href="https://orcid.org/0009-0007-4777-554X" isExternal color="#3C5AF0">
+                    <a
+                        href="https://orcid.org/0009-0007-4777-554X"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={cn('text-brand hover:underline', linkTransition)}
+                    >
                         0009-0007-4777-554X
-                    </Link>
-                </Box>
+                    </a>
+                </div>
 
                 {/* Beide Bloecke tragen dieselbe Ueberschriftenebene. Vorher
                     stand der Auftritt unter "Publications" und las sich damit
                     wie eine Unterkategorie davon. */}
-                <Box fontSize="xl" fontWeight="bold" color="white" mb={4}>
-                    Papers
-                </Box>
-                <VStack spacing={5} align="stretch">
+                <div className="mb-4 text-xl font-bold text-white">Papers</div>
+                <div className="flex flex-col items-stretch gap-5">
                     {publications.map(publication => (
                         <PublicationCard key={publication.id} publication={publication} />
                     ))}
-                </VStack>
-
-
+                </div>
 
                 {/* Kein "Talks": gehalten wurde nie ein Vortrag, gezeigt wurde
                     jeweils ein laufendes System vor Publikum. */}
-                <Box fontSize="xl" fontWeight="bold" color="white" mt={12} mb={4}>
-                    Public demonstrations
-                </Box>
-                <VStack spacing={5} align="stretch">
+                <div className="mt-12 mb-4 text-xl font-bold text-white">Public demonstrations</div>
+                <div className="flex flex-col items-stretch gap-5">
                     {appearances.map(item => (
                         <PublicationCard key={item.id} publication={item} />
                     ))}
-                </VStack>
-            </Box>
-        </Box>
+                </div>
+            </div>
+        </div>
     );
 }

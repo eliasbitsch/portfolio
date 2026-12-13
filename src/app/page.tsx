@@ -1,7 +1,6 @@
 'use client';
 
 import React from 'react';
-import { Box } from '@chakra-ui/react';
 import Hero from './components/Hero';
 import Publications from './components/Publications';
 import Projects from './projects/page';
@@ -10,14 +9,12 @@ import About from './about/page';
 import Contact from './components/Contact';
 
 const Section = ({ id, children }: { id: string; children: React.ReactNode }) => (
-  <Box as="section" id={id}>
-    {children}
-  </Box>
+  <section id={id}>{children}</section>
 );
 
 export default function Page() {
   return (
-    <Box>
+    <div>
       <Section id="home">
         <Hero />
       </Section>
@@ -36,6 +33,6 @@ export default function Page() {
       <Section id="contact">
         <Contact />
       </Section>
-    </Box>
+    </div>
   );
 }

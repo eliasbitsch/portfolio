@@ -5,7 +5,6 @@ import Footer from './components/Footer'; // Import the Footer component
 import { Providers } from './providers';
 import { fonts } from './fonts';
 import './globals.css'; // Import your global CSS file
-import { Box } from '@chakra-ui/react'; // Import Box from Chakra UI for layout
 import Script from 'next/script';
 
 /* Ohne das steht im Browsertab nur die Adresse, und das Symbol fehlt.
@@ -24,19 +23,19 @@ export default function RootLayout({
   children: React.ReactNode,
 }) {
   return (
-    <html lang="en" className={fonts.rubik.variable}>
+    <html lang="en" className={`${fonts.rubik.variable} dark`}>
       <body>
         <Providers>
-          <Box display="flex" flexDirection="column" minHeight="100vh">
+          <div className="flex min-h-screen flex-col">
             <ScrollMotion />
             <OverscrollBounce />
             <NavBar />
             {/* Das Gummiband bewegt nur den Inhalt, die fixe Leiste bleibt stehen. */}
-            <Box id="bounce-root" flex="1" pt={{ base: "64px", md: "76px" }} willChange="transform">
+            <div id="bounce-root" className="flex-1 pt-16 will-change-transform md:pt-[76px]">
               {children}
               <Footer />
-            </Box>
-          </Box>
+            </div>
+          </div>
         </Providers>
         {/* Besucherstatistik auf dem eigenen Server (Umami): ohne Cookies,
             speichert keine IP-Adressen. Siehe /privacy. */}

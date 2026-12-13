@@ -1,28 +1,20 @@
 'use client';
 
 import React from 'react';
-import { Text, Box, Link } from '@chakra-ui/react';
 import NextLink from 'next/link';
 
 const Footer = () => {
     const currentYear = new Date().getFullYear();
 
     return (
-        <Box
-            as="footer"
-            p={4}
-            textAlign="center"
-            position="relative"
-            mt={10}
-            width="100%"
-        >
-            <Text fontSize="sm" color="gray.500">
+        <footer className="relative mt-10 w-full p-4 text-center">
+            <p className="text-sm text-gray-500">
                 © {currentYear} Elias Bitsch. All rights reserved. ·{' '}
-                <Link as={NextLink} href="/privacy" textDecoration="underline">
+                <NextLink href="/privacy" className="underline">
                     Privacy
-                </Link>
-            </Text>
-        </Box>
+                </NextLink>
+            </p>
+        </footer>
     );
 };
 

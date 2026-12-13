@@ -1,7 +1,8 @@
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
-import { Box, HStack, Tag, Wrap, WrapItem, Link } from '@chakra-ui/react';
+import { Tag } from '@/components/tag';
+import { cn } from '@/lib/utils';
 import type { IconType } from 'react-icons';
 import type { MediaItem } from './Gallery';
 import SwipeHint from './SwipeHint';
@@ -33,25 +34,18 @@ export type ReelProject = {
     links?: { label: string; href: string }[];
 };
 
-function Seite({ children, ...rest }: React.ComponentProps<typeof Box>) {
+function Seite({ children, className }: { children: React.ReactNode; className?: string }) {
     return (
-        <Box
-            minWidth="100%"
-            width="100%"
-            height="100%"
-            flexShrink={0}
-            scrollSnapAlign="start"
-            // Ohne das rutscht ein schneller Wisch ueber mehrere Seiten.
+        <div
+            // Ohne snap-always rutscht ein schneller Wisch ueber mehrere Seiten.
             // Reels laesst pro Wisch genau eine weiterspringen.
-            scrollSnapStop="always"
-            position="relative"
-            display="flex"
-            alignItems="center"
-            justifyContent="center"
-            {...rest}
+            className={cn(
+                'relative flex h-full w-full min-w-full shrink-0 snap-start snap-always items-center justify-center',
+                className
+            )}
         >
             {children}
-        </Box>
+        </div>
     );
 }
 
@@ -131,14 +125,7 @@ function Projekt({ projekt, medien: alle, erstes }: { projekt: ReelProject; medi
     };
 
     return (
-        <Box
-            ref={wurzel}
-            minHeight="calc(100svh - 88px)"
-            position="relative"
-            bg="gray.900"
-            display="flex"
-            flexDirection="column"
-        >
+        <div ref={wurzel} className="relative flex min-h-[calc(100svh-88px)] flex-col bg-gray-900">
             {/* Nur die Medien wischen. Der Beschreibungstext steht fest
                 darunter: wer liest, soll nicht erst zurueckwischen
                 muessen, um zu sehen, worum es geht. */}
@@ -146,27 +133,17 @@ function Projekt({ projekt, medien: alle, erstes }: { projekt: ReelProject; medi
                 Leere, weil der Rahmen nur eine Mindesthoehe hat und damit
                 keine feste Bezugshoehe: die Flaeche wurde so hoch wie ihr
                 Inhalt, und das Bild klebte oben mit Schwarz darunter. */}
-            <Box position="relative" height="46svh" minHeight="260px" flexShrink={0} bg="black">
-                <Box
+            <div className="relative h-[46svh] min-h-[260px] shrink-0 bg-black">
+                <div
                     ref={spur}
                     onScroll={beiBildlauf}
-                    display="flex"
-                    height="100%"
-                    overflowX="auto"
-                    overflowY="hidden"
-                    sx={{
-                        scrollSnapType: 'x mandatory',
-                        WebkitOverflowScrolling: 'touch',
-                        scrollbarWidth: 'none',
-                        '&::-webkit-scrollbar': { display: 'none' },
-                        overscrollBehaviorX: 'contain',
-                    }}
+                    className="flex h-full snap-x snap-mandatory overflow-x-auto overflow-y-hidden overscroll-x-contain [scrollbar-width:none] [-webkit-overflow-scrolling:touch] [&::-webkit-scrollbar]:hidden"
                 >
                     {[null as MediaItem | null, ...medien].map((m, i) => {
                         const vorschau = m ? m.thumb : projekt.imageUrl;
                         const istVideo = m ? m.type === 'video' : !!projekt.videoUrl;
                         return (
-                            <Seite key={m ? m.src : 'hero'} bg="black">
+                            <Seite key={m ? m.src : 'hero'} className="bg-black">
                                 {/* Weichgezeichnete Kopie statt schwarzer
                                     Balken: die Aufnahmen sind breit, der
                                     Schirm ist hochkant.
@@ -178,22 +155,13 @@ function Projekt({ projekt, medien: alle, erstes }: { projekt: ReelProject; medi
                                     und die kosten bei jedem Scrollbild
                                     Rechenzeit. Genau daher kam das Ruckeln. */}
                                 {Math.abs(i - seite) <= 1 && (
-                                    <Box
-                                        position="absolute"
-                                        top={0}
-                                        right={0}
-                                        bottom={0}
-                                        left={0}
-                                        backgroundImage={'url(' + vorschau + ')'}
-                                        backgroundSize="cover"
-                                        backgroundPosition="center"
-                                        filter="blur(26px) brightness(0.4)"
-                                        transform="scale(1.15)"
+                                    <div
+                                        className="absolute inset-0 bg-cover bg-center [filter:blur(26px)_brightness(0.4)] [transform:scale(1.15)]"
+                                        style={{ backgroundImage: 'url(' + vorschau + ')' }}
                                     />
                                 )}
                                 {istVideo ? (
-                                    <Box
-                                        as="video"
+                                    <video
                                         data-seite={i}
                                         src={m ? m.src : projekt.videoUrl}
                                         muted
@@ -201,51 +169,31 @@ function Projekt({ projekt, medien: alle, erstes }: { projekt: ReelProject; medi
                                         playsInline
                                         preload="none"
                                         poster={vorschau}
-                                        position="relative"
-                                        width="100%"
-                                        height="100%"
-                                        objectFit="contain"
+                                        className="relative h-full w-full bg-contain bg-center bg-no-repeat object-contain"
                                         /* Standbild auch als Hintergrund: ein
                                            Video ohne Daten ist durchsichtig,
                                            und darunter blitzte bisher Schwarz
                                            durch. Das war das Flackern beim
                                            ersten Abspielen. */
-                                        sx={{
-                                            backgroundImage: `url(${vorschau})`,
-                                            backgroundSize: 'contain',
-                                            backgroundPosition: 'center',
-                                            backgroundRepeat: 'no-repeat',
-                                        }}
+                                        style={{ backgroundImage: `url(${vorschau})` }}
                                     />
                                 ) : (
-                                    <Box
-                                        as="img"
+                                    // eslint-disable-next-line @next/next/no-img-element -- plain img as before
+                                    <img
                                         src={m ? m.src : projekt.imageUrl}
                                         alt={projekt.title}
                                         loading={i === 0 ? undefined : 'lazy'}
-                                        position="relative"
-                                        width="100%"
-                                        height="100%"
-                                        objectFit="contain"
+                                        className="relative h-full w-full object-contain"
                                     />
                                 )}
                                 {istVideo && (m ? m.ton : !!projekt.fullVideoUrl) && (() => {
                                     const schluessel = m ? m.src : 'hero';
                                     const an = laut === schluessel;
                                     return (
-                                        <Box
-                                            as="button"
+                                        <button
+                                            type="button"
                                             aria-label={an ? 'Sound off' : 'Sound on'}
-                                            position="absolute"
-                                            bottom="14px"
-                                            right="12px"
-                                            px={3}
-                                            py={1.5}
-                                            borderRadius="full"
-                                            bg="blackAlpha.700"
-                                            color="white"
-                                            fontSize="sm"
-                                            zIndex={2}
+                                            className="absolute right-3 bottom-3.5 z-[2] rounded-full bg-black/64 px-3 py-1.5 text-sm text-white"
                                             onClick={(e: React.MouseEvent<HTMLElement>) => {
                                                 e.stopPropagation();
                                                 const vid = e.currentTarget.parentElement?.querySelector('video');
@@ -262,88 +210,61 @@ function Projekt({ projekt, medien: alle, erstes }: { projekt: ReelProject; medi
                                             }}
                                         >
                                             {an ? '🔊 Sound off' : '🔇 Sound on'}
-                                        </Box>
+                                        </button>
                                     );
                                 })()}
                             </Seite>
                         );
                     })}
-                </Box>
+                </div>
 
                 {/* Zaehler immer oben rechts im Medienbereich */}
                 {medien.length > 0 && (
-                    <Box
-                        position="absolute"
-                        top="10px"
-                        right="10px"
-                        px={2.5}
-                        py={1}
-                        borderRadius="full"
-                        bg="blackAlpha.700"
-                        backdropFilter="blur(6px)"
-                        fontSize="xs"
-                        fontWeight="medium"
-                        color="white"
-                        pointerEvents="none"
-                    >
+                    <div className="pointer-events-none absolute top-2.5 right-2.5 rounded-full bg-black/64 px-2.5 py-1 text-xs font-medium text-white backdrop-blur-[6px]">
                         {seite + 1} / {medien.length + 1}
-                    </Box>
+                    </div>
                 )}
 
                 <SwipeHint aktiv={erstes && sichtbar && seite === 0 && medien.length > 0} />
-            </Box>
+            </div>
 
-            <Box
-                px={5}
-                pt={4}
-                pb={6}
-                flex="1"
-                display="flex"
-                flexDirection="column"
-                justifyContent="center"
-            >
-                <HStack spacing={3} mb={2} align="center">
-                    <Box as={projekt.icon} boxSize="1.1em" color="#3C5AF0" />
-                    <Box fontSize="2xl" fontWeight="bold" color="white" lineHeight="1.2">
-                        {projekt.title}
-                    </Box>
-                </HStack>
-                <Box fontSize="sm" color="gray.300" lineHeight="1.6">
-                    {projekt.description}
-                </Box>
-                <Wrap spacing={2} mt={3}>
-                    {projekt.tags.map(tag => (
-                        <WrapItem key={tag}>
-                            <Tag size="sm" bg="gray.700" color="gray.100" borderRadius="full">
-                                {tag}
-                            </Tag>
-                        </WrapItem>
-                    ))}
-                </Wrap>
-                {projekt.links && projekt.links.length > 0 && (
-                    <Wrap spacing={2} mt={3}>
-                        {projekt.links.map(l => (
-                            <WrapItem key={l.href}>
-                                <Link
-                                    href={l.href}
-                                    isExternal
-                                    px={3}
-                                    py={1}
-                                    fontSize="sm"
-                                    borderRadius="full"
-                                    borderWidth="1px"
-                                    borderColor="gray.500"
-                                    color="gray.200"
-                                    _hover={{ textDecoration: 'none', bg: 'gray.600' }}
-                                >
-                                    {l.label}
-                                </Link>
-                            </WrapItem>
+            <div className="flex flex-1 flex-col justify-center px-5 pt-4 pb-6">
+                <div className="mb-2 flex flex-row items-center gap-3">
+                    <projekt.icon className="size-[1.1em] text-brand" />
+                    <div className="text-2xl leading-[1.2] font-bold text-white">{projekt.title}</div>
+                </div>
+                <div className="text-sm leading-[1.6] text-gray-300">{projekt.description}</div>
+                <div className="mt-3">
+                    <ul className="flex list-none flex-wrap gap-2 p-0">
+                        {projekt.tags.map(tag => (
+                            <li key={tag} className="flex items-start">
+                                <Tag size="sm" className="rounded-full bg-gray-700 text-gray-100">
+                                    {tag}
+                                </Tag>
+                            </li>
                         ))}
-                    </Wrap>
+                    </ul>
+                </div>
+                {projekt.links && projekt.links.length > 0 && (
+                    <div className="mt-3">
+                        <ul className="flex list-none flex-wrap gap-2 p-0">
+                            {projekt.links.map(l => (
+                                <li key={l.href} className="flex items-start">
+                                    <a
+                                        href={l.href}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="rounded-full border border-gray-500 px-3 py-1 text-sm text-gray-200 transition-[background-color,border-color,color] duration-150 ease-out hover:bg-gray-600"
+                                    >
+                                        {l.label}
+                                    </a>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
                 )}
-            </Box>
-        </Box>
+            </div>
+        </div>
     );
 }
 
@@ -360,7 +281,7 @@ export default function ProjectReel({
         // das nur auf schmalen Schirmen gesetzt ist. Ein verschachtelter
         // Bildlauf richtet sich nie am Fenster aus: man sieht dann immer
         // ein halbes Projekt und darueber den Rest der Filterleiste.
-        <Box display={{ base: 'block', md: 'none' }} mt={6} mx={-5}>
+        <div className="-mx-5 mt-6 block md:hidden">
             {projects.map((p, i) => (
                 <Projekt
                     key={p.title}
@@ -369,6 +290,6 @@ export default function ProjectReel({
                     erstes={i === 0}
                 />
             ))}
-        </Box>
+        </div>
     );
 }

@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { Box, HStack, VStack } from '@chakra-ui/react';
 import { motion } from 'framer-motion';
 
 /*
@@ -16,7 +15,6 @@ import { motion } from 'framer-motion';
   wischt, merkt nichts davon.
 */
 
-const MotionBox = motion(Box);
 const SPEICHER = 'reel-hint-gesehen';
 
 export default function SwipeHint({ aktiv }: { aktiv: boolean }) {
@@ -57,83 +55,46 @@ export default function SwipeHint({ aktiv }: { aktiv: boolean }) {
     if (!zeigen) return null;
 
     return (
-        <Box
-            position="absolute"
-            top={0}
-            right={0}
-            // Nur ueber dem Bild, nicht ueber dem Text. In Reels liegt der
-            // Hinweis dort, wo gewischt wird, und verdeckt nicht die
-            // Ueberschrift.
-            bottom="48%"
-            left={0}
-            display="flex"
-            alignItems="center"
-            justifyContent="center"
-            pointerEvents="none"
-            zIndex={5}
-        >
-            <VStack spacing={3}>
-                <VStack spacing={2}>
-                    <HStack spacing={0} position="relative" width="150px" height="54px" justify="center">
+        <div className="pointer-events-none absolute top-0 right-0 bottom-[48%] left-0 z-[5] flex items-center justify-center">
+            <div className="flex flex-col items-center gap-3">
+                <div className="flex flex-col items-center gap-2">
+                    <div className="relative flex h-[54px] w-[150px] flex-row items-center justify-center gap-0">
                         {/* Die Hand faehrt nach links und verblasst dabei an
                             den Enden, damit es wie eine Bewegung wirkt und
                             nicht wie ein springendes Symbol. */}
-                        <MotionBox
-                            position="absolute"
-                            fontSize="34px"
+                        <motion.div
+                            className="absolute text-[34px]"
                             initial={{ x: 46, opacity: 0 }}
                             animate={{ x: [46, 46, -46, -46], opacity: [0, 1, 1, 0] }}
                             transition={{ duration: 1.9, times: [0, 0.18, 0.78, 1], repeat: Infinity, repeatDelay: 0.5, ease: 'easeInOut' }}
                         >
                             👆
-                        </MotionBox>
-                        <MotionBox
-                            position="absolute"
-                            width="92px"
-                            height="2px"
-                            borderRadius="full"
-                            bg="whiteAlpha.500"
+                        </motion.div>
+                        <motion.div
+                            className="absolute h-0.5 w-[92px] rounded-full bg-white/36"
                             initial={{ scaleX: 0, originX: 1 }}
                             animate={{ scaleX: [0, 1, 1, 0] }}
                             transition={{ duration: 1.9, times: [0, 0.35, 0.78, 1], repeat: Infinity, repeatDelay: 0.5, ease: 'easeInOut' }}
                         />
-                    </HStack>
-                    <Box
-                        fontSize="sm"
-                        fontWeight="medium"
-                        color="whiteAlpha.900"
-                        px={3}
-                        py={1.5}
-                        borderRadius="full"
-                        bg="blackAlpha.700"
-                        backdropFilter="blur(6px)"
-                    >
+                    </div>
+                    <div className="rounded-full bg-black/64 px-3 py-1.5 text-sm font-medium text-white/92 backdrop-blur-[6px]">
                         Swipe for photos and videos
-                    </Box>
-                </VStack>
+                    </div>
+                </div>
 
-                <VStack spacing={1}>
-                    <MotionBox
-                        fontSize="22px"
-                        color="whiteAlpha.800"
+                <div className="flex flex-col items-center gap-1">
+                    <motion.div
+                        className="text-[22px] text-white/80"
                         animate={{ y: [0, 8, 0], opacity: [0.5, 1, 0.5] }}
                         transition={{ duration: 1.6, repeat: Infinity, ease: 'easeInOut', delay: 0.8 }}
                     >
                         ⌄
-                    </MotionBox>
-                    <Box
-                        fontSize="xs"
-                        color="whiteAlpha.800"
-                        px={3}
-                        py={1}
-                        borderRadius="full"
-                        bg="blackAlpha.600"
-                        backdropFilter="blur(6px)"
-                    >
+                    </motion.div>
+                    <div className="rounded-full bg-black/48 px-3 py-1 text-xs text-white/80 backdrop-blur-[6px]">
                         Scroll for the next project
-                    </Box>
-                </VStack>
-            </VStack>
-        </Box>
+                    </div>
+                </div>
+            </div>
+        </div>
     );
 }

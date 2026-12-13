@@ -1,236 +1,99 @@
 'use client';
 
-import { Box, Heading, Text, Link, HStack, VStack, Tooltip, Flex, Image } from '@chakra-ui/react';
 import { motion } from 'framer-motion';
 import { FaGithub, FaLinkedin, FaFileAlt } from 'react-icons/fa';
 import { MdOutlineMailOutline } from "react-icons/md";
+import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 
+const socials = [
+  { label: 'GitHub', href: 'https://github.com/eliasbitsch', icon: <FaGithub size="2rem" color="white" /> },
+  { label: 'Email', href: 'mailto:eliasbitsch@hotmail.com', icon: <MdOutlineMailOutline size="2rem" color="white" /> },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/elias-bitsch-a1b617239/', icon: <FaLinkedin size="2rem" color="#0A66C2" /> },
+  { label: 'Resume', href: '/assets/CV_Elias_Bitsch.pdf', icon: <FaFileAlt size="2rem" color="white" /> },
+];
 
-const MotionText = motion(Text);
-const MotionHeading = motion(Heading);
-const MotionHStack = motion(HStack);
+const slideIn = {
+  initial: { opacity: 0, x: '-20vw' },
+  animate: { opacity: 1, x: 0 },
+};
+
+const introClass =
+  'z-[1] mx-auto mb-2 max-w-full text-sm leading-[1.6] text-white sm:text-lg md:mb-3 md:max-w-[700px] md:text-2xl xl:max-w-[900px]';
 
 export default function Hero() {
   return (
-    <Box
-      px={{ base: 5, md: 8 }}
-      py={{ base: 6, md: 10 }}
-      minH={{ base: 'calc(100vh - 64px)', md: 'calc(100vh - 76px)' }}
-      display="flex"
-      flexDirection="column"
-      alignItems="center"
-      justifyContent="center"
-      textAlign="center"
-      position="relative"
-      className="hero-motion"
-    >
+    <div className="hero-motion relative flex min-h-[calc(100vh-64px)] flex-col items-center justify-center px-5 py-6 text-center md:min-h-[calc(100vh-76px)] md:px-8 md:py-10">
 
       {/* Portraet neben dem Namen, nicht darueber. Darueber schiebt es die
           Symbolzeile unter den Rand, und auf einem iPhone SE ist dafuer
           kein Platz: der Hero fuellt dort 603 von 667 Pixeln. Neben dem
           Namen kostet es fast keine Hoehe. */}
-      <MotionHStack
-        flexWrap="wrap"
-        justify="center"
-        spacing={{ base: 4, md: 7 }}
-        mb={{ base: 3, md: 5 }}
-        zIndex={1}
-        align="center"
-        initial={{ opacity: 0, x: '-20vw' }}
-        animate={{ opacity: 1, x: 0 }}
+      <motion.div
+        className="z-[1] mb-3 flex flex-row flex-wrap items-center justify-center gap-4 md:mb-5 md:gap-7"
+        {...slideIn}
         transition={{ duration: 0.3, ease: 'easeInOut' }}
       >
-        <Image
+        {/* eslint-disable-next-line @next/next/no-img-element -- plain img as before (Chakra Image) */}
+        <img
           src="/images/profile.jpg"
           alt="Elias Bitsch"
           width={900}
           height={900}
-          boxSize={{ base: '120px', sm: '160px', md: '220px' }}
-          borderRadius="full"
-          objectFit="cover"
-          flexShrink={0}
-          border="3px solid"
-          borderColor="#3C5AF0"
-          boxShadow="0 8px 24px rgba(0,0,0,0.45)"
+          className="size-[120px] shrink-0 rounded-full border-[3px] border-solid border-brand object-cover shadow-[0_8px_24px_rgba(0,0,0,0.45)] sm:size-[160px] md:size-[220px]"
         />
-        <MotionHeading
-          as="h1"
+        <h1
           /* Auf einem iPhone SE stehen 667 Pixel zur Verfuegung. Mit den
              alten Groessen war der Hero 860 hoch und die Symbolzeile lag
              unter dem Rand, also unsichtbar. Genau die soll aber
              angeklickt werden. */
-          fontSize={{ base: '3xl', sm: '5xl', md: '6xl' }}
-          fontWeight="1000"
-          color="#3C5AF0"
-          mb={0}
-          textAlign="left"
+          className="mb-0 text-left font-heading text-3xl leading-[1.33] font-[1000] text-brand sm:text-5xl md:text-6xl md:leading-[1.2]"
         >
           Elias Bitsch
-        </MotionHeading>
-      </MotionHStack>
+        </h1>
+      </motion.div>
 
-      <MotionText
-        fontSize={{ base: 'sm', sm: 'lg', md: '2xl' }}
-        mb={{ base: 2, md: 3 }}
-        color="white"
-        lineHeight="1.6"
-        maxWidth={{ base: '100%', md: '700px', xl: '900px' }}
-        mx="auto"
-        initial={{ opacity: 0, x: '-20vw' }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ duration: 0.3, ease: 'easeInOut' }}
-        zIndex={1}
-      >
+      <motion.p className={introClass} {...slideIn} transition={{ duration: 0.3, ease: 'easeInOut' }}>
         I make machines <b>easier for people to work with</b>. Sometimes that means a headset
         and your bare hands instead of a control panel. Sometimes it means pointing at a real
         part instead of clicking on a screen.
-      </MotionText>
+      </motion.p>
 
 
       {/* Der Kern fuer alles, was mit Lernen zu tun hat. Steht bewusst als
           eigener kurzer Absatz und nicht am Ende des vorigen, sonst liest ihn
           niemand. */}
-      <MotionText
-        fontSize={{ base: 'sm', sm: 'lg', md: '2xl' }}
-        mb={{ base: 2, md: 3 }}
-        color="white"
-        lineHeight="1.6"
-        maxWidth={{ base: '100%', md: '700px', xl: '900px' }}
-        mx="auto"
-        initial={{ opacity: 0, x: '-20vw' }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ duration: 0.3, ease: 'easeInOut', delay: 0.1 }}
-        zIndex={1}
-      >
+      <motion.p className={introClass} {...slideIn} transition={{ duration: 0.3, ease: 'easeInOut', delay: 0.1 }}>
         I build both sides, the hardware and the software, and I test them with the people who
         have to use them. Robotics Engineering master&apos;s student at UAS Technikum Wien,
         technical assistant at the AIT Center for Technology Experience.
-      </MotionText>
-
-
+      </motion.p>
 
       {/* Social Media & Resume Links with Hover Text */}
-      <HStack spacing={{ base: 6, md: 10 }} mt={{ base: 3, md: 6 }} zIndex={1}>
-        <VStack spacing={2}>
-          <Link
-            href="https://github.com/eliasbitsch"
-            isExternal
-            _hover={{
-              textDecoration: 'none',
-            }}
-          >
-            <Tooltip label="GitHub" placement="bottom" bg="gray.800" color="white">
-              <Box
-                p={2}
-                bg="transparent"
-                borderRadius="lg"
-                transition="all 0.3s ease"
-                _hover={{
-                  bg: 'gray.700',
-                  color: 'white',
-                  borderRadius: 'lg',
-                  transform: 'scale(1.1)',
-                }}
-              >
-                <FaGithub size="2rem" color="white" />
-              </Box>
-            </Tooltip>
-          </Link>
-          <Text color="gray.400" fontSize="sm" mt={1} opacity={0} transition="opacity 0.3s ease" _hover={{ opacity: 1 }}>
-            GitHub
-          </Text>
-        </VStack>
-
-        <VStack spacing={2}>
-          <Link
-            href="mailto:eliasbitsch@hotmail.com"
-            isExternal
-            _hover={{
-              textDecoration: 'none',
-            }}
-          >
-            <Tooltip label="Email" placement="bottom" bg="gray.800" color="white">
-              <Box
-                p={2}
-                bg="transparent"
-                borderRadius="lg"
-                transition="all 0.3s ease"
-                _hover={{
-                  bg: 'gray.700',
-                  color: 'white',
-                  borderRadius: 'lg',
-                  transform: 'scale(1.1)',
-                }}
-              >
-                <MdOutlineMailOutline size="2rem" color="white" />
-              </Box>
-            </Tooltip>
-          </Link>
-          <Text color="gray.400" fontSize="sm" mt={1} opacity={0} transition="opacity 0.3s ease" _hover={{ opacity: 1 }}>
-            Email
-          </Text>
-        </VStack>
-
-        <VStack spacing={2}>
-          <Link
-            href="https://www.linkedin.com/in/elias-bitsch-a1b617239/"
-            isExternal
-            _hover={{
-              textDecoration: 'none',
-            }}
-          >
-            <Tooltip label="LinkedIn" placement="bottom" bg="gray.800" color="white">
-              <Box
-                p={2}
-                bg="transparent"
-                borderRadius="lg"
-                transition="all 0.3s ease"
-                _hover={{
-                  bg: 'gray.700',
-                  color: 'white',
-                  borderRadius: 'lg',
-                  transform: 'scale(1.1)',
-                }}
-              >
-                <FaLinkedin size="2rem" color="#0A66C2" />
-              </Box>
-            </Tooltip>
-          </Link>
-          <Text color="gray.400" fontSize="sm" mt={1} opacity={0} transition="opacity 0.3s ease" _hover={{ opacity: 1 }}>
-            LinkedIn
-          </Text>
-        </VStack>
-
-        <VStack spacing={2}>
-          <Link
-            href="/assets/CV_Elias_Bitsch.pdf"
-            isExternal
-            _hover={{
-              textDecoration: 'none',
-            }}
-          >
-            <Tooltip label="Resume" placement="bottom" bg="gray.800" color="white">
-              <Box
-                p={2}
-                bg="transparent"
-                borderRadius="lg"
-                transition="all 0.3s ease"
-                _hover={{
-                  bg: 'gray.700',
-                  color: 'white',
-                  borderRadius: 'lg',
-                  transform: 'scale(1.1)',
-                }}
-              >
-                <FaFileAlt size="2rem" color="white" />
-              </Box>
-            </Tooltip>
-          </Link>
-          <Text color="gray.400" fontSize="sm" mt={1} opacity={0} transition="opacity 0.3s ease" _hover={{ opacity: 1 }}>
-            Resume
-          </Text>
-        </VStack>
-      </HStack>
-    </Box>
+      <div className="z-[1] mt-3 flex flex-row items-center gap-6 md:mt-6 md:gap-10">
+        {socials.map(({ label, href, icon }) => (
+          <div key={label} className="flex flex-col items-center gap-2">
+            <a href={href} target="_blank" rel="noopener noreferrer" className="cursor-pointer outline-none">
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <div className="rounded-lg bg-transparent p-2 transition-all duration-300 ease-in-out hover:scale-110 hover:bg-gray-700 hover:text-white">
+                    {icon}
+                  </div>
+                </TooltipTrigger>
+                <TooltipContent
+                  side="bottom"
+                  sideOffset={8}
+                  className="rounded-sm bg-gray-800 px-2 py-0.5 text-sm font-medium text-white shadow-md [&_svg]:hidden"
+                >
+                  {label}
+                </TooltipContent>
+              </Tooltip>
+            </a>
+            <p className="mt-1 text-sm text-gray-400 opacity-0 transition-opacity duration-300 ease-in-out hover:opacity-100">
+              {label}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
   );
 }

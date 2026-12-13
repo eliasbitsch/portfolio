@@ -1,7 +1,6 @@
 'use client';
 
 import React from 'react';
-import { Box } from '@chakra-ui/react';
 import { useInView } from 'react-intersection-observer';
 
 /**
@@ -18,17 +17,12 @@ export default function SectionHeading({ children }: { children: React.ReactNode
     });
 
     return (
-        <Box
+        <h2
             ref={ref}
-            as="h2"
-            className={`reveal ${inView ? 'animate' : ''}`}
-            fontSize={{ base: '3xl', md: '4xl' }}
-            fontWeight="bold"
-            color="white"
-            mb={1}
+            className={`reveal ${inView ? 'animate' : ''} mb-1 text-3xl font-bold text-white md:text-4xl`}
         >
             {children}
-            <Box height="3px" width="96px" bg="#3C5AF0" borderRadius="full" mt={2} />
-        </Box>
+            <span className="mt-2 block h-[3px] w-24 rounded-full bg-brand" />
+        </h2>
     );
 }
