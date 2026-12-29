@@ -2,7 +2,7 @@
 FROM node:26-alpine AS deps
 WORKDIR /app
 COPY package*.json ./
-RUN npm ci
+RUN npm install -g pnpm@10.33.0 && pnpm install --frozen-lockfile
 
 # Stage 2: Builder
 FROM node:26-alpine AS builder

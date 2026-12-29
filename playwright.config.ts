@@ -5,7 +5,7 @@ import { defineConfig, devices } from '@playwright/test';
   Entwicklungsmodus. Nur so faellt auf, wenn eine Datei im Build fehlt
   oder ein Pfad erst nach dem Bauen nicht mehr stimmt.
 
-  `webServer` baut und startet selbst, damit `npm test` ohne
+  `webServer` baut und startet selbst, damit `pnpm test` ohne
   Vorbereitung laeuft.
 */
 export default defineConfig({
@@ -25,7 +25,7 @@ export default defineConfig({
         { name: 'iphone-12', use: { ...devices['iPhone 12 Pro'] } },
     ],
     webServer: {
-        command: 'npm run build && npx next start -p 3040',
+        command: 'pnpm build && npx next start -p 3040',
         url: 'http://localhost:3040',
         reuseExistingServer: false,
         timeout: 180_000,
